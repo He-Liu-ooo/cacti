@@ -75,11 +75,13 @@ int main(int argc,char *argv[])
     }
     else
     {
+			// cout << "Number of arguments: " << argc << endl;
       result = cacti_interface(infile_name);
     }
   }
   else if (argc == 53)
   {
+		cout << "Number of arguments: " << argc << endl;
 	  result = cacti_interface(atoi(argv[ 1]),
 			  atoi(argv[ 2]),
 			  atoi(argv[ 3]),
@@ -135,6 +137,7 @@ int main(int argc,char *argv[])
   }
   else if (argc == 55)
   {
+		cout << "Number of arguments: " << argc << endl;
 	  result = cacti_interface(atoi(argv[ 1]),
 			  atoi(argv[ 2]),
 			  atoi(argv[ 3]),
@@ -192,6 +195,7 @@ int main(int argc,char *argv[])
   }
   else if (argc == 64)
   {
+		cout << "Number of arguments: " << argc << endl;
 	  result = cacti_interface(atoi(argv[ 1]),
 			  atoi(argv[ 2]),
 			  atoi(argv[ 3]),
