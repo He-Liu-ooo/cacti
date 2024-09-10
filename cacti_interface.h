@@ -319,10 +319,10 @@ class InputParameter
     int force_nuca_bank;
 
     bool array_power_gated;
+    bool bitline_floating;
     bool wl_power_gated;
     bool cl_power_gated;
     bool interconect_power_gated;
-    bool bitline_floating;
     // true if any of the above 5 gating is true
     bool power_gating;
     double perfloss;
