@@ -569,7 +569,7 @@ IOTechParam::IOTechParam(InputParameter * g_ip)
      t_jitter_hold = 100; 
      t_jitter_addr_setup = 100;
      t_jitter_addr_hold = 100;
-	t_cor_margin = 30;
+	 t_cor_margin = 30;
 
 
      //External IO Configuration Parameters 
@@ -658,14 +658,14 @@ IOTechParam::IOTechParam(InputParameter * g_ip)
      phy_leveling_d = 0.05; 
      phy_pll_d = 0.05; 
 
-	//PHY Wakeup Times (Sleep to Active) (microseconds)
+     //PHY Wakeup Times (Sleep to Active) (microseconds)
 
-	phy_pll_wtime = 10;
-	phy_phase_rotator_wtime = 5;
-	phy_rx_wtime = 2;
-	phy_bandgap_wtime = 10;
-	phy_deskew_wtime = 0.003;
-	phy_vrefgen_wtime = 0.5;
+     phy_pll_wtime = 10;
+     phy_phase_rotator_wtime = 5;
+     phy_rx_wtime = 2;
+     phy_bandgap_wtime = 10;
+     phy_deskew_wtime = 0.003;
+     phy_vrefgen_wtime = 0.5;
 
 
    }
@@ -910,20 +910,18 @@ IOTechParam::IOTechParam(InputParameter * g_ip)
 // however it is possible to customize other some of the paremeters,
 // that are mentioned as inputs.
 // connection: 0 bob-dimm, 1 host-dimm, 2 lrdimm
-
-
 IOTechParam::IOTechParam(InputParameter * g_ip, Mem_IO_type io_type1, int num_mem_dq, int mem_data_width
 						, int num_dq, int connection, int num_loads, double freq) 
 {
-  num_mem_ca  = num_mem_dq * (mem_data_width); 
+  // number of loads on the CA bus
+  //   num_mem_ca  = num_mem_dq * (mem_data_width); 
+  num_mem_ca  = num_mem_dq * ((double)num_dq/mem_data_width); 
+  // number of loads on the CLK pins
   num_mem_clk =  num_mem_dq *
                 ((double)num_dq/mem_data_width)/((double)g_ip->num_clk/2); 
 
   io_type = io_type1;
   frequency = freq;
-  
-  
-  
 
   if (io_type == LPDDR2) { //LPDDR
     //Technology Parameters
