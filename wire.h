@@ -40,6 +40,7 @@
 #include "assert.h"
 #include "cacti_interface.h"
 #include <iostream>
+#include <fstream>
 #include <list>
 
 class Wire : public Component
@@ -93,6 +94,7 @@ class Wire : public Component
     static double wire_width_init;
     static double wire_spacing_init;
     void print_wire();
+    void hl_print_wire(const string & stats_output_path);
 
   private:
 

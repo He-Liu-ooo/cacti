@@ -767,7 +767,6 @@ powerDef Wire::wire_model (double space, double size, double *delay)
 void
 Wire::print_wire()
 {
-
   cout << "\nWire Properties:\n\n";
   cout << "  Delay Optimal\n\tRepeater size - "<< global.area.h <<
     " \n\tRepeater spacing - " << global.area.w*1e3 << " (mm)"
@@ -825,6 +824,76 @@ Wire::print_wire()
   cout << "\tWire spacing - " <<wire_spacing_init * 2 /* differential */<< " microns\n";
   cout <<endl;
   cout <<endl;
+
+}
+
+void
+Wire::hl_print_wire(const string & stats_output_path)
+{
+  ofstream outfile(stats_output_path, ios::app);
+  if (!outfile) {
+    cerr << "Fail to open file: " << stats_output_path << endl;
+  }
+
+  outfile << "\nWire Properties:\n\n";
+  outfile << "  Delay Optimal\n\tRepeater size - "<< global.area.h <<
+    " \n\tRepeater spacing - " << global.area.w*1e3 << " (mm)"
+    " \n\tDelay - " << global.delay*1e6 <<  " (ns/mm)"
+    " \n\tPowerD - " << global.power.readOp.dynamic *1e6<< " (nJ/mm)"
+    " \n\tPowerL - " << global.power.readOp.leakage << " (mW/mm)"
+    " \n\tPowerLgate - " << global.power.readOp.gate_leakage << " (mW/mm)\n";
+  outfile << "\tWire width - " <<wire_width_init*1e6 << " microns\n";
+  outfile << "\tWire spacing - " <<wire_spacing_init*1e6 << " microns\n";
+  outfile <<endl;
+
+  outfile << "  5% Overhead\n\tRepeater size - "<< global_5.area.h <<
+    " \n\tRepeater spacing - " << global_5.area.w*1e3 << " (mm)"
+    " \n\tDelay - " << global_5.delay *1e6<<  " (ns/mm)"
+    " \n\tPowerD - " << global_5.power.readOp.dynamic *1e6<< " (nJ/mm)"
+    " \n\tPowerL - " << global_5.power.readOp.leakage << " (mW/mm)"
+    " \n\tPowerLgate - " << global_5.power.readOp.gate_leakage << " (mW/mm)\n";
+  outfile << "\tWire width - " <<wire_width_init*1e6 << " microns\n";
+  outfile << "\tWire spacing - " <<wire_spacing_init*1e6 << " microns\n";
+  outfile <<endl;
+  outfile << "  10% Overhead\n\tRepeater size - "<< global_10.area.h <<
+    " \n\tRepeater spacing - " << global_10.area.w*1e3 << " (mm)"
+    " \n\tDelay - " << global_10.delay *1e6<<  " (ns/mm)"
+    " \n\tPowerD - " << global_10.power.readOp.dynamic *1e6<< " (nJ/mm)"
+    " \n\tPowerL - " << global_10.power.readOp.leakage << " (mW/mm)"
+    " \n\tPowerLgate - " << global_10.power.readOp.gate_leakage << " (mW/mm)\n";
+  outfile << "\tWire width - " <<wire_width_init*1e6 << " microns\n";
+  outfile << "\tWire spacing - " <<wire_spacing_init*1e6 << " microns\n";
+  outfile <<endl;
+  outfile << "  20% Overhead\n\tRepeater size - "<< global_20.area.h <<
+    " \n\tRepeater spacing - " << global_20.area.w*1e3 << " (mm)"
+    " \n\tDelay - " << global_20.delay *1e6<<  " (ns/mm)"
+    " \n\tPowerD - " << global_20.power.readOp.dynamic *1e6<< " (nJ/mm)"
+    " \n\tPowerL - " << global_20.power.readOp.leakage << " (mW/mm)"
+    " \n\tPowerLgate - " << global_20.power.readOp.gate_leakage << " (mW/mm)\n";
+  outfile << "\tWire width - " <<wire_width_init*1e6 << " microns\n";
+  outfile << "\tWire spacing - " <<wire_spacing_init*1e6 << " microns\n";
+  outfile <<endl;
+  outfile << "  30% Overhead\n\tRepeater size - "<< global_30.area.h <<
+    " \n\tRepeater spacing - " << global_30.area.w*1e3 << " (mm)"
+    " \n\tDelay - " << global_30.delay *1e6<<  " (ns/mm)"
+    " \n\tPowerD - " << global_30.power.readOp.dynamic *1e6<< " (nJ/mm)"
+    " \n\tPowerL - " << global_30.power.readOp.leakage << " (mW/mm)"
+    " \n\tPowerLgate - " << global_30.power.readOp.gate_leakage << " (mW/mm)\n";
+  outfile << "\tWire width - " <<wire_width_init*1e6 << " microns\n";
+  outfile << "\tWire spacing - " <<wire_spacing_init*1e6 << " microns\n";
+  outfile <<endl;
+  outfile << "  Low-swing wire (1 mm) - Note: Unlike repeated wires, \n\tdelay and power "
+            "values of low-swing wires do not\n\thave a linear relationship with length." <<
+      " \n\tdelay - " << low_swing.delay *1e9<<  " (ns)"
+      " \n\tpowerD - " << low_swing.power.readOp.dynamic *1e9<< " (nJ)"
+      " \n\tPowerL - " << low_swing.power.readOp.leakage << " (mW)"
+      " \n\tPowerLgate - " << low_swing.power.readOp.gate_leakage << " (mW)\n";
+  outfile << "\tWire width - " <<wire_width_init * 2 /* differential */<< " microns\n";
+  outfile << "\tWire spacing - " <<wire_spacing_init * 2 /* differential */<< " microns\n";
+  outfile <<endl;
+  outfile <<endl;
+
+  outfile.close();
 
 }
 
