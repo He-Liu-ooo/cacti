@@ -1169,7 +1169,334 @@ InputParameter::display_ip()
 
 }
 
+void
+InputParameter::hl_display_ip()
+{
+  // ofstream cout(cfg_output_path, ios::app);
+  // if (!cout) {
+  //   cerr << "Fail to open file: " << cfg_output_path << endl;
+  // }
 
+  // cout << "hl_display_ip" << endl;
+  cout << "========================== RAM Properties ==========================" << endl;
+  cout << "Data array cell type                    : ";
+  switch (data_arr_ram_cell_tech_type)
+  {
+    case(0): cout << "itrs-hp" << endl; break;
+    case(1): cout << "itrs-lstp" << endl; break;
+    case(2): cout << "itrs-lop" << endl; break;
+    case(3): cout << "lp-dram" << endl; break;
+    case(4): cout << "comm-dram" << endl; break;
+    default: cout << "ERROR: Invalid type!" << endl;
+  }
+  cout << "Data array peripheral type              : ";
+  switch (data_arr_peri_global_tech_type)
+  {
+    case(0): cout << "itrs-hp" << endl; break;
+    case(1): cout << "itrs-lstp" << endl; break;
+    case(2): cout << "itrs-lop" << endl; break;
+    default: cout << "ERROR: Invalid type!" << endl;
+  }
+  cout << "Tag array cell type                     : ";
+  switch (tag_arr_ram_cell_tech_type)
+  {
+    case(0): cout << "itrs-hp" << endl; break;
+    case(1): cout << "itrs-lstp" << endl; break;
+    case(2): cout << "itrs-lop" << endl; break;
+    case(3): cout << "lp-dram" << endl; break;
+    case(4): cout << "comm-dram" << endl; break;
+    default: cout << "ERROR: Invalid type!" << endl;
+  }
+  cout << "Tag array peripheral type               : ";
+  switch (tag_arr_peri_global_tech_type)
+  {
+    case(0): cout << "itrs-hp" << endl; break;
+    case(1): cout << "itrs-lstp" << endl; break;
+    case(2): cout << "itrs-lop" << endl; break;
+    default: cout << "ERROR: Invalid type!" << endl;
+  }
+  cout << endl;
+
+  cout << "Wire signaling                          : " << force_wiretype << endl;
+  cout << "Wire type                               : ";
+  switch (wt)
+  {
+    case(Global): cout << "Global" << endl; break;
+    case(Global_10): cout << "Global_10" << endl; break;
+    case(Global_20): cout << "Global_20" << endl; break;
+    case(Global_30): cout << "Global_30" << endl; break;
+    case(Global_5): cout << "Global_5" << endl; break;
+    case(Full_swing): cout << "Full_swing" << endl; break;
+    case(Low_swing): cout << "Low_swing" << endl; break;
+    default: cout << "Unknown wire type!" << endl;
+  }
+  cout << "Interconnect projection (0: aggressive) : " << ic_proj_type << endl;
+  cout << "Wire inside mat (0: local, 2: global)   : " << wire_is_mat_type << endl;
+  cout << "Wire outside mat (2: global)            : " << wire_os_mat_type << endl;
+  cout << "Burst length                            : " << burst_len << endl;
+  cout << "Internal prefetch width                 : " << int_prefetch_w << endl;
+  cout << "Page size bits                          : " << page_sz_bits << endl;
+  cout << endl;
+  
+  cout << "Number of dies                          : " << num_die_3d << endl;
+  cout << "DRAM capacity total byte (Cache size)   : " << cache_sz << endl;
+  cout << "Block size                              : " << line_sz << endl;
+  cout << "Associativity                           : " << assoc << endl;
+  cout << "Cache banks (UCA)                       : " << nbanks << endl;
+  cout << "Output width                            : " << out_w << endl;
+  cout << "Specific tag                            : " << specific_tag << endl;
+  cout << "Tag width                               : " << tag_w << endl;
+  cout << endl;  
+  
+  cout << "Access mode                             : ";
+  switch (access_mode)
+  {
+    case(0): cout << "normal" << endl; break;
+    case(1): cout << "sequential" << endl; break;
+    case(2): cout << "fast" << endl; break;
+    default: cout << "ERROR: Invalid access mode!" << endl;
+  }
+  cout << "Design objective (UCA wt):" << endl;
+  cout << "+ delay_wt                              : " << delay_wt << endl;
+  cout << "+ dynamic_power_wt                      : " << dynamic_power_wt << endl;
+  cout << "+ leakage_power_wt                      : " << leakage_power_wt << endl;
+  cout << "+ cycle_time_wt                         : " << cycle_time_wt << endl;                      
+  cout << "+ area_wt                               : " << area_wt << endl;
+  cout << "Design objective (UCA dev): " << endl;
+  cout << "+ delay_dev                             : " << delay_dev << endl;
+  cout << "+ dynamic_power_dev                     : " << dynamic_power_dev << endl;
+  cout << "+ leakage_power_dev                     : " << leakage_power_dev << endl;
+  cout << "+ cycle_time_dev                        : " << cycle_time_dev << endl;
+  cout << "+ area_dev                              : " << area_dev << endl;
+  cout << "Temperature                             : " << temp << endl;
+  cout << endl;  
+
+  cout << "Optimization target                     : ";
+  switch (ed)
+  {
+    case(0): cout << "ed=0" << endl; break;
+    case(1): cout << "ED" << endl; break;
+    case(2): cout << "ED^2" << endl; break;
+    default: cout << "ERROR: Invalid target!" << endl;
+  }
+  cout << endl;  
+  
+  cout << "Technology                              : " << F_sz_um << endl;
+  cout << "Model as memory                         : " << is_main_mem << endl;
+  cout << "Model is cache                          : " << is_cache << endl;
+  if (pure_ram)  
+  {
+    cout << "array type                              : " << "Scratch RAM" << endl;
+  }
+  if (pure_cam)
+  {
+    cout << "array type                              : " << "CAM" << endl;
+  }
+  // need parse
+  cout << "Repeaters in htree segments             : " << rpters_in_htree << endl;
+  cout << "Vertical htree wires over the array     : " << ver_htree_wires_over_array << endl;
+  cout << "Broadcast adder detain over vertical htrees: " << broadcast_addr_din_over_ver_htrees << endl;
+  // need parse
+  cout << endl;  
+
+  cout << "Cache level (0: L2)                     : " << cache_level << endl;
+  cout << "Read write ports                        : " << num_rw_ports << endl;
+  cout << "Read only ports                         : " << num_rd_ports << endl;
+  cout << "Write only ports                        : " << num_wr_ports << endl;
+  cout << "Single ended read ports                 : " << num_se_rd_ports << endl;
+  cout << "Search ports                            : " << num_search_ports << endl;
+
+  cout << endl;  
+  cout << "Nuca (should be 0)                      : " << nuca << endl;
+  cout << endl;  
+
+  cout << "Force cache config                      : " << force_cache_config << endl;
+  if (g_ip->force_cache_config) {
+    cout << "Ndbl                                    : " << g_ip->ndbl << endl;
+    cout << "Ndwl                                    : " << g_ip->ndwl << endl;
+    cout << "Nspd                                    : " << g_ip->nspd << endl;
+    cout << "Ndsam1                                  : " << g_ip->ndsam1 << endl;
+    cout << "Ndsam2                                  : " << g_ip->ndsam2 << endl;
+    cout << "Ndcm                                    : " << g_ip->ndcm << endl;
+  }
+  cout << "ECC overhead                            : " << add_ecc_b_ << endl;
+  cout << endl;  
+  
+  // CACTI3DD
+  cout << "Model as 3D memory                      : " << is_3d_mem << endl;
+  cout << "burst_depth                             : " << burst_depth << endl;
+  cout << "io_width                                : " << io_width << endl;
+  cout << "sys_freq_MHz                            : " << sys_freq_MHz << endl;
+  cout << "TSV_proj_type (TSV is subarray type/TSV OS bank type): ";
+  if (TSV_proj_type == 1)
+    cout << "industrial conservative"  << endl;
+  else
+    cout << "ITRS aggressive"  << endl;
+  cout << "Partition granularity                   : " << partition_gran << endl;
+  cout << "Fine gran bank level                    : " << fine_gran_bank_lvl << endl;
+  // for file input, tese two params are all set to be 1
+  cout << "num_tier_row_sprd                       : " << num_tier_row_sprd << endl; 
+  cout << "num_tier_col_sprd                       : " << num_tier_col_sprd << endl; 
+  cout << endl;  
+
+
+  cout << "===================== CACTI-3DD Irrelevant Properties ===================" << endl;
+
+  if (nuca) {
+    cout << "Cores                               : " << cores << endl;
+
+
+    cout << "Design objective (NUCA wt)          : " << delay_wt_nuca << " "
+                                                << dynamic_power_wt_nuca << " " << leakage_power_wt_nuca << " " << cycle_time_wt_nuca
+                                                << " " << area_wt_nuca << endl;
+    cout << "Design objective (NUCA dev)         : " << delay_dev_nuca << " "
+                                                << dynamic_power_dev_nuca << " " << leakage_power_dev_nuca << " " << cycle_time_dev_nuca
+                                       << " " << area_dev_nuca << endl;
+  }
+  cout << "Nuca bank                               : " << nuca_bank_count << endl;
+  cout << "Force nuca bank                         : " << force_nuca_bank << endl;
+  cout << "Power gated                             : " << power_gating << endl;
+  cout << "Array power gated                       : " << array_power_gated << endl;
+  cout << "WL power gated                          : " << wl_power_gated << endl;
+  cout << "CL power gated                          : " << cl_power_gated << endl;
+  cout << "Interconnect power gated                : " << interconect_power_gated << endl;
+  cout << "Bitline floating                        : " << bitline_floating << endl;
+  cout << "Power Gating Performance Loss           : " << perfloss << endl;
+  cout << "CLDriver vertical                       : " << g_ip->cl_vertical << endl;
+
+  cout << "Bus bandwidth                           : " << bus_bw << endl;
+  cout << "Duty cycle                              : " << duty_cycle << endl;
+  cout << "Memory density                          : " << mem_density << endl;
+  cout << "Activity dq                             : " << activity_dq << endl;
+  cout << "Activity ca                             : " << activity_ca << endl;
+  cout << "Bus frequency                           : " << bus_freq << endl;
+  cout << "num_dq                                  : " << num_dq << endl;
+  cout << "num_dqs                                 : " << num_dqs << endl;
+  cout << "num_ca                                  : " << num_ca << endl;
+  cout << "num_clk                                 : " << num_clk << endl;
+  cout << "num_mem_dq                              : " << num_mem_dq << endl;
+  cout << "Memory data width                       : " << mem_data_width << endl;
+  cout << "rtt_value                               : " << rtt_value << endl;
+  cout << "ron_value                               : " << ron_value << endl;
+  cout << "tflight_value                           : " << tflight_value << endl;
+  cout << endl;
+
+  cout << "Addr timing                             : " << addr_timing << endl;
+  cout << "iostate                                 : " ;
+  switch(iostate)
+  {
+	  case(READ): cout << "READ" << endl; break;
+	  case(WRITE): cout << "WRITE" << endl; break;
+	  case(IDLE): cout << "IDLE" << endl; break;
+	  case(SLEEP): cout << "SLEEP" << endl; break;
+	  default: assert(false);
+  } 
+  cout << "dram_ecc                                : " ;
+  switch(dram_ecc)
+  {
+	  case(NO_ECC): cout << "NO_ECC" << endl; break;
+	  case(SECDED): cout << "SECDED" << endl; break;
+	  case(CHIP_KILL): cout << "CHIP_KILL" << endl; break;
+	  default: assert(false);
+  } 
+  cout << "io_type                                 : " ;
+  switch(io_type)
+  {
+	  case(DDR3): cout << "DDR3" << endl; break;
+	  case(DDR4): cout << "DDR4" << endl; break;
+	  case(LPDDR2): cout << "LPDDR2" << endl; break;
+	  case(WideIO): cout << "WideIO" << endl; break;
+	  case(Low_Swing_Diff): cout << "Low_Swing_Diff" << endl; break;
+	  case(Serial): cout << "Serial" << endl; break;
+	  default: assert(false);
+  } 	
+  cout << "dram_dimm                               : " ;
+  switch(dram_dimm)
+  {
+	  case(UDIMM): cout << "UDIMM" << endl; break;
+	  case(RDIMM): cout << "RDIMM" << endl; break;
+	  case(LRDIMM): cout << "LRDIMM" << endl; break;
+	  default: assert(false);
+  } 
+  cout << "DIMM model                              : ";
+  switch (dimm_model)
+  {
+    case(JUST_UDIMM): cout << "JUST_UDIMM" << endl; break;
+    case(JUST_RDIMM): cout << "JUST_RDIMM" << endl; break;
+    case(JUST_LRDIMM): cout << "JUST_LRDIMM" << endl; break;
+    case(ALL): cout << "ALL" << endl; break;
+    default: cout << "Invalid Input for DIMM model!" << endl;
+  }
+  cout << endl;
+
+  cout << "Number of BoBs                          : " << num_bobs << endl;
+  cout << "Number of channels per BoB              : " << num_channels_per_bob << endl;
+  cout << "Capacity                                : " << capacity << endl;
+  cout << endl;
+
+  cout << "First metric                            : ";
+  switch (first_metric)
+  {
+    case(Cost): cout << "Cost" << endl; break;
+    case(Energy): cout << "Energy" << endl; break;
+    case(Bandwidth): cout << "Bandwidth" << endl; break;
+    default: cout << "Invalid Input for first metric!" << endl;
+  }
+  cout << "Second metric                           : ";
+  switch (second_metric)
+  {
+    case(Cost): cout << "Cost" << endl; break;
+    case(Energy): cout << "Energy" << endl; break;
+    case(Bandwidth): cout << "Bandwidth" << endl; break;
+    default: cout << "Invalid Input for second metric!" << endl;
+  }
+  cout << "Third metric                            : ";
+  switch (third_metric)
+  {
+    case(Cost): cout << "Cost" << endl; break;
+    case(Energy): cout << "Energy" << endl; break;
+    case(Bandwidth): cout << "Bandwidth" << endl; break;
+    default: cout << "Invalid Input for third metric!" << endl;
+  }
+  cout << endl;
+
+  cout << "Low Power Permitted                     : " << low_power_permitted << endl;
+  cout << "Load                                    : " << load << endl;
+  cout << "Row buffer hit rate                     : " << row_buffer_hit_rate << endl;
+  cout << "Read to write ratio                     : " << rd_2_wr_ratio << endl;
+  cout << "Same bw in BoB                          : " << same_bw_in_bob << endl;
+  cout << "Mirror in BoB                           : " << mirror_in_bob << endl;
+  cout << "Total power                             : " << total_power << endl;
+  cout << endl;
+
+  cout << "obj_func_dyn_energy                     : " << obj_func_dyn_energy << endl;
+  cout << "obj_func_dyn_power                      : " << obj_func_dyn_power << endl;
+  cout << "obj_func_leak_power                     : " << obj_func_leak_power << endl;
+  cout << "obj_func_cycle_t                        : " << obj_func_cycle_t << endl;
+  cout << "ram_cell_tech_type                      : " << ram_cell_tech_type << endl;
+  cout << "peri_global_tech_type                   : " << ram_cell_tech_type << endl;
+  cout << "nuca_cache_size                         : " << nuca_cache_sz << endl;
+  cout << "fast_access                             : " << fast_access << endl;
+  cout << "block_sz                                : " << block_sz << endl;
+  cout << "tag_assoc                               : " << tag_assoc << endl;
+  cout << "data_assoc                              : " << data_assoc << endl;
+  cout << "is_seq_acc                              : " << is_seq_acc << endl;
+  cout << "fully_assoc                             : " << fully_assoc << endl;
+  cout << "nsets                                   : " << nsets << endl;
+  cout << "throughput                              : " << throughput << endl;
+  cout << "latency                                 : " << latency << endl;
+  cout << "pipelinable                             : " << pipelinable << endl;
+  cout << "pipeline_stages                         : " << pipeline_stages << endl;
+  cout << "per_stage_vector                        : " << per_stage_vector << endl;
+  cout << "with_clock_grid                         : " << with_clock_grid << endl;
+  
+  cout << "print_detail_debug                      : " << print_detail_debug << endl;
+  cout << "print_detail                            : " << print_detail << endl;
+  cout << "print_input_args                        : " << print_input_args << endl;
+  cout << "verbose                                 : " << verbose << endl;
+
+  // cout.close();
+}
 
 powerComponents operator+(const powerComponents & x, const powerComponents & y)
 {
@@ -1231,7 +1558,7 @@ uca_org_t cacti_interface(const string & infile_name)
   if(!g_ip->error_checking())
 	  exit(0);
  // if (g_ip->print_input_args)
-    g_ip->display_ip();
+  g_ip->hl_display_ip();
 	
 
   init_tech_params(g_ip->F_sz_um, false);

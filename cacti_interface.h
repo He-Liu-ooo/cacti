@@ -175,7 +175,8 @@ class InputParameter
 
     bool error_checking();  // return false if the input parameters are problematic
     void display_ip();
-    void hl_display_ip(const string & cfg_output_path);
+    void hl_display_ip();
+    // void hl_display_ip(const string & cfg_output_path);
 
     // choose from itrs-hp/itrs-lstp/itrs-lop/comm-dram/lp-dram
     // itrs-hp:   high performance
