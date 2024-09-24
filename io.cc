@@ -215,6 +215,28 @@ InputParameter::parse_cfg(const string & in_file)
       continue;
     }
 
+    if (!strncmp("-repeaters in htree", line, strlen("-repeaters in htree"))) {
+    	sscanf(line, "-repeaters in htree%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("T", temp_var, strlen("T"))) {
+		    rpters_in_htree = true;
+      } else if(!strncmp("F", temp_var, strlen("F"))) {
+        rpters_in_htree = false;
+      } else {
+        cout << "Invalid Input for repeaters in htree!" << endl;
+        exit(1);
+      }
+    }
+
+    if (!strncmp("-vertical htree wires over array", line, strlen("-vertical htree wires over array"))) {
+      sscanf(line, "-vertical htree wires over array %d", &(ver_htree_wires_over_array));
+      continue;
+    }
+
+    if (!strncmp("-broadcast address datain over vertical htrees", line, strlen("-broadcast address datain over vertical htrees"))) {
+      sscanf(line, "-broadcast address datain over vertical htrees %d", &(broadcast_addr_din_over_ver_htrees));
+      continue;
+    }
+
     if (!strncmp("-print option", line, strlen("-print option"))) {
     	sscanf(line, "-print option%[^\"]\"%[^\"]\"", jk, temp_var);
 
@@ -1022,8 +1044,21 @@ InputParameter::parse_cfg(const string & in_file)
 		  cout << "Invalid Input for total_power!" << endl;
 		  exit(1);
 	  }
-     
     }
+
+    if(!strncmp("-obj_func_dyn_energy", line, strlen("-obj_func_dyn_energy"))) {
+      sscanf(line, "-obj_func_dyn_energy %d", &obj_func_dyn_energy);
+    }
+    if(!strncmp("-obj_func_dyn_power", line, strlen("-obj_func_dyn_power"))) {
+      sscanf(line, "-obj_func_dyn_power %d", &obj_func_dyn_power);
+    }
+    if(!strncmp("-obj_func_leak_power", line, strlen("-obj_func_leak_power"))) {
+      sscanf(line, "-obj_func_leak_power %d", &obj_func_leak_power);
+    }
+    if(!strncmp("-obj_func_cycle_t", line, strlen("-obj_func_cycle_t"))) {
+      sscanf(line, "-obj_func_cycle_t %d", &obj_func_cycle_t);
+    }
+    
     if(!strncmp("-verbose", line, strlen("-verbose"))) {
 	  sscanf(line, "-verbose%[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("T", temp_var, strlen("T"))) 
@@ -1046,7 +1081,7 @@ InputParameter::parse_cfg(const string & in_file)
 	
 	
   }
-  rpters_in_htree = true;
+  // rpters_in_htree = true;
   fclose(fp);
 }
 
