@@ -98,7 +98,7 @@ InputParameter::parse_cfg(const string & in_file)
       continue;
     }
 
-    if (!strncmp("-internal prefetch width", line, strlen("-internal prefetc width"))) {
+    if (!strncmp("-internal prefetch width", line, strlen("-internal prefetch width"))) {
       sscanf(line, "-internal prefetch %[(:-~)*]%u", jk, &(int_prefetch_w));
       continue;
     }

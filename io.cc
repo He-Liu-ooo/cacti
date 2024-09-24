@@ -1348,7 +1348,6 @@ powerComponents operator*(const powerComponents & x, double const * const y)
   return z;
 }
 
-
 powerDef operator+(const powerDef & x, const powerDef & y)
 {
   powerDef z;
@@ -1409,14 +1408,11 @@ uca_org_t cacti_interface(const string & infile_name)
   } else {
     cout << "\033[32mError checking PASS!\033[0m" << endl;
   }
- // if (g_ip->print_input_args)
 	
-
   init_tech_params(g_ip->F_sz_um, false);
   Wire winit; // Do not delete this line. It initializes wires.
-//  cout << winit.wire_res(256*8*64e-9) << endl;
-//  exit(0);
-
+  //  cout << winit.wire_res(256*8*64e-9) << endl;
+  //  exit(0);
 
   //CACTI3DD
   // --- These two parameters are supposed for two different TSV technologies within one DRAM fabrication, currently assume one individual TSV geometry size for cost efficiency
@@ -1426,38 +1422,36 @@ uca_org_t cacti_interface(const string & infile_name)
 
   g_ip->hl_display_ip(cfg_output_path);
 	tsv_test.hl_print_TSV(stats_output_path);
-
   // tsv_test.print_TSV();
-  
 
-//  For HighRadix Only
-//  ////  Wire wirea(g_ip->wt, 1000);
-//  ////  wirea.print_wire();
-//  ////  cout << "Wire Area " << wirea.area.get_area() << " sq. u" << endl;
-//  //  winit.print_wire();
-//  //
-//    HighRadix *hr;
-//      hr = new HighRadix();
-//      hr->compute_power();
-//      hr->print_router();
-//    exit(0);
-//
-//    double sub_switch_sz = 2;
-//    double rows = 32;
-//    for (int i=0; i<6; i++) {
-//      sub_switch_sz = pow(2, i);
-//      rows = 64/sub_switch_sz;
-//      hr = new HighRadix(sub_switch_sz, rows, .8/* freq */, 64, 2, 64, 0.7);
-//      hr->compute_power();
-//      hr->print_router();
-//      delete hr;
-//    }
-//  //  HighRadix yarc;
-//  //  yarc.compute_power();
-//  //  yarc.print_router();
-//    winit.print_wire();
-//    exit(0);
-//  For HighRadix Only End
+  //  For HighRadix Only
+  //  ////  Wire wirea(g_ip->wt, 1000);
+  //  ////  wirea.print_wire();
+  //  ////  cout << "Wire Area " << wirea.area.get_area() << " sq. u" << endl;
+  //  //  winit.print_wire();
+  //  //
+  //    HighRadix *hr;
+  //      hr = new HighRadix();
+  //      hr->compute_power();
+  //      hr->print_router();
+  //    exit(0);
+  //
+  //    double sub_switch_sz = 2;
+  //    double rows = 32;
+  //    for (int i=0; i<6; i++) {
+  //      sub_switch_sz = pow(2, i);
+  //      rows = 64/sub_switch_sz;
+  //      hr = new HighRadix(sub_switch_sz, rows, .8/* freq */, 64, 2, 64, 0.7);
+  //      hr->compute_power();
+  //      hr->print_router();
+  //      delete hr;
+  //    }
+  //  //  HighRadix yarc;
+  //  //  yarc.compute_power();
+  //  //  yarc.print_router();
+  //    winit.print_wire();
+  //    exit(0);
+  //  For HighRadix Only End
 
   if (g_ip->nuca == 1)
   {
@@ -1465,10 +1459,6 @@ uca_org_t cacti_interface(const string & infile_name)
     n.sim_nuca();
   }
   
-  //g_ip->display_ip();
-	
-	
-   
   IOTechParam iot(g_ip, g_ip->io_type, g_ip->num_mem_dq, g_ip->mem_data_width, g_ip->num_dq,g_ip->dram_dimm, 1,g_ip->bus_freq ); 
   Extio testextio(&iot);  
   testextio.extio_area(stats_output_path);
@@ -1476,7 +1466,6 @@ uca_org_t cacti_interface(const string & infile_name)
   testextio.extio_power_dynamic(stats_output_path);
   testextio.extio_power_phy(stats_output_path);
   testextio.extio_power_term(stats_output_path);   
-  
  
   /*
   int freq[][4]={{400,533,667,800},{800,933,1066,1200}};
@@ -1517,11 +1506,9 @@ uca_org_t cacti_interface(const string & infile_name)
   output_UCA(&fin_res, stats_output_path);
   // output_data_csv(fin_res, infile_name + ".out");
 
-
   // Memcad Optimization
   MemCadParameters memcad_params(g_ip);
   solve_memcad(&memcad_params);
-
 
   delete (g_ip);
   return fin_res;
@@ -2120,8 +2107,6 @@ uca_org_t cacti_interface(
   return fin_res;
 }
 
-
-
 bool InputParameter::error_checking()
 {
   int  A;
@@ -2185,28 +2170,28 @@ bool InputParameter::error_checking()
   uint32_t NSER = num_se_rd_ports;
   uint32_t SCHP = num_search_ports;
 
-//TODO: revisit this. This is an important feature.  thought this should be used
-//  // If multiple banks and multiple ports are specified, then if number of ports is less than or equal to
-//  // the number of banks, we assume that the multiple ports are implemented via the multiple banks.
-//  // In such a case we assume that each bank has 1 RWP port.
-//  if ((RWP + ERP + EWP) <= nbanks && nbanks>1)
-//  {
-//    RWP  = 1;
-//    ERP  = 0;
-//    EWP  = 0;
-//    NSER = 0;
-//  }
-//  else if ((RWP < 0) || (EWP < 0) || (ERP < 0))
-//  {
-//    cerr << "Ports must >=0" << endl;
-//    return false;
-//  }
-//  else if (RWP > 2)
-//  {
-//    cerr << "Maximum of 2 read/write ports" << endl;
-//    return false;
-//  }
-//  else if ((RWP+ERP+EWP) < 1)
+  //TODO: revisit this. This is an important feature.  thought this should be used
+  //  // If multiple banks and multiple ports are specified, then if number of ports is less than or equal to
+  //  // the number of banks, we assume that the multiple ports are implemented via the multiple banks.
+  //  // In such a case we assume that each bank has 1 RWP port.
+  //  if ((RWP + ERP + EWP) <= nbanks && nbanks>1)
+  //  {
+  //    RWP  = 1;
+  //    ERP  = 0;
+  //    EWP  = 0;
+  //    NSER = 0;
+  //  }
+  //  else if ((RWP < 0) || (EWP < 0) || (ERP < 0))
+  //  {
+  //    cerr << "Ports must >=0" << endl;
+  //    return false;
+  //  }
+  //  else if (RWP > 2)
+  //  {
+  //    cerr << "Maximum of 2 read/write ports" << endl;
+  //    return false;
+  //  }
+  //  else if ((RWP+ERP+EWP) < 1)
   // Changed to new implementation:
   // The number of ports specified at input is per bank
   if ((RWP+ERP+EWP) < 1)
@@ -2228,69 +2213,69 @@ bool InputParameter::error_checking()
     return false;
   }
 
-//TODO: revisit this
-//   if (pure_ram==true && assoc!=1)
-//    {
-//  	  cerr << "Pure RAM must have assoc as 1" << endl;
-//  	  return false;
-//    }
+  //TODO: revisit this
+  //   if (pure_ram==true && assoc!=1)
+  //    {
+  //  	  cerr << "Pure RAM must have assoc as 1" << endl;
+  //  	  return false;
+  //    }
 
-    //fully assoc and cam check
-    if (is_cache && assoc==0)
-    	fully_assoc =true;
-    else
-    	fully_assoc = false;
+  //fully assoc and cam check
+  if (is_cache && assoc==0)
+    fully_assoc =true;
+  else
+    fully_assoc = false;
 
-    if (pure_cam==true && assoc!=0)
-    {
-  	  cerr << "Pure CAM must have associativity as 0" << endl;
-  	  return false;
-    }
+  if (pure_cam==true && assoc!=0)
+  {
+    cerr << "Pure CAM must have associativity as 0" << endl;
+    return false;
+  }
 
-    if (assoc==0 && (pure_cam==false && is_cache ==false))
-    {
-  	  cerr << "Only CAM or Fully associative cache can have associativity as 0" << endl;
-  	  return false;
-    }
+  if (assoc==0 && (pure_cam==false && is_cache ==false))
+  {
+    cerr << "Only CAM or Fully associative cache can have associativity as 0" << endl;
+    return false;
+  }
 
-    if ((fully_assoc==true || pure_cam==true)
-  		  &&  (data_arr_ram_cell_tech_type!= tag_arr_ram_cell_tech_type
-  				 || data_arr_peri_global_tech_type != tag_arr_peri_global_tech_type  ))
-    {
-  	  cerr << "CAM and fully associative cache must have same device type for both data and tag array" << endl;
-  	  return false;
-    }
+  if ((fully_assoc==true || pure_cam==true)
+      &&  (data_arr_ram_cell_tech_type!= tag_arr_ram_cell_tech_type
+          || data_arr_peri_global_tech_type != tag_arr_peri_global_tech_type  ))
+  {
+    cerr << "CAM and fully associative cache must have same device type for both data and tag array" << endl;
+    return false;
+  }
 
-    if ((fully_assoc==true || pure_cam==true)
-  		  &&  (data_arr_ram_cell_tech_type== lp_dram || data_arr_ram_cell_tech_type== comm_dram))
-    {
-  	  cerr << "DRAM based CAM and fully associative cache are not supported" << endl;
-  	  return false;
-    }
+  if ((fully_assoc==true || pure_cam==true)
+      &&  (data_arr_ram_cell_tech_type== lp_dram || data_arr_ram_cell_tech_type== comm_dram))
+  {
+    cerr << "DRAM based CAM and fully associative cache are not supported" << endl;
+    return false;
+  }
 
-    if ((fully_assoc==true || pure_cam==true)
-  		  &&  (is_main_mem==true))
-    {
-  	  cerr << "CAM and fully associative cache cannot be as main memory" << endl;
-  	  return false;
-    }
+  if ((fully_assoc==true || pure_cam==true)
+      &&  (is_main_mem==true))
+  {
+    cerr << "CAM and fully associative cache cannot be as main memory" << endl;
+    return false;
+  }
 
-    if ((fully_assoc || pure_cam) && SCHP<1)
-    {
-	  cerr << "CAM and fully associative must have at least 1 search port" << endl;
-	  return false;
-    }
+  if ((fully_assoc || pure_cam) && SCHP<1)
+  {
+  cerr << "CAM and fully associative must have at least 1 search port" << endl;
+  return false;
+  }
 
-   if (RWP==0 && ERP==0 && SCHP>0 && ((fully_assoc || pure_cam)))
-    {
-  	  ERP=SCHP;
-    }
+  if (RWP==0 && ERP==0 && SCHP>0 && ((fully_assoc || pure_cam)))
+  {
+    ERP=SCHP;
+  }
 
-//    if ((!(fully_assoc || pure_cam)) && SCHP>=1)
-//    {
-//	  cerr << "None CAM and fully associative cannot have search ports" << endl;
-//	  return false;
-//    }
+  //    if ((!(fully_assoc || pure_cam)) && SCHP>=1)
+  //    {
+  //	  cerr << "None CAM and fully associative cannot have search ports" << endl;
+  //	  return false;
+  //    }
 
   if (assoc == 0)
   {
@@ -2402,57 +2387,57 @@ void output_data_csv_3dd(const uca_org_t & fin_res)
       file << "Ndbl, ";
       file << "N rows in subarray, ";
       file << "N cols in subarray, ";
-//      file << "Access time (ns), ";
-//      file << "Random cycle time (ns), ";
-//      file << "Multisubbank interleave cycle time (ns), ";
+  //      file << "Access time (ns), ";
+  //      file << "Random cycle time (ns), ";
+  //      file << "Multisubbank interleave cycle time (ns), ";
 
-//      file << "Delay request network (ns), ";
-//      file << "Delay inside mat (ns), ";
-//      file << "Delay reply network (ns), ";
-//      file << "Tag array access time (ns), ";
-//      file << "Data array access time (ns), ";
-//      file << "Refresh period (microsec), ";
-//      file << "DRAM array availability (%), ";
+  //      file << "Delay request network (ns), ";
+  //      file << "Delay inside mat (ns), ";
+  //      file << "Delay reply network (ns), ";
+  //      file << "Tag array access time (ns), ";
+  //      file << "Data array access time (ns), ";
+  //      file << "Refresh period (microsec), ";
+  //      file << "DRAM array availability (%), ";
 
 
 
-//      file << "Dynamic search energy (nJ), ";
-//      file << "Dynamic read energy (nJ), ";
-//      file << "Dynamic write energy (nJ), ";
-//      file << "Tag Dynamic read energy (nJ), ";
-//      file << "Data Dynamic read energy (nJ), ";
-//      file << "Dynamic read power (mW), ";
-//      file << "Standby leakage per bank(mW), ";
-//      file << "Leakage per bank with leak power management (mW), ";
-//      file << "Leakage per bank with leak power management (mW), ";
-//      file << "Refresh power as percentage of standby leakage, ";
+  //      file << "Dynamic search energy (nJ), ";
+  //      file << "Dynamic read energy (nJ), ";
+  //      file << "Dynamic write energy (nJ), ";
+  //      file << "Tag Dynamic read energy (nJ), ";
+  //      file << "Data Dynamic read energy (nJ), ";
+  //      file << "Dynamic read power (mW), ";
+  //      file << "Standby leakage per bank(mW), ";
+  //      file << "Leakage per bank with leak power management (mW), ";
+  //      file << "Leakage per bank with leak power management (mW), ";
+  //      file << "Refresh power as percentage of standby leakage, ";
       file << "Area (mm2), ";
 
-//      file << "Nspd, ";
-//      file << "Ndcm, ";
-//      file << "Ndsam_level_1, ";
-//      file << "Ndsam_level_2, ";
+  //      file << "Nspd, ";
+  //      file << "Ndcm, ";
+  //      file << "Ndsam_level_1, ";
+  //      file << "Ndsam_level_2, ";
       file << "Data arrary area efficiency %, ";
-//      file << "Ntwl, ";
-//      file << "Ntbl, ";
-//      file << "Ntspd, ";
-//      file << "Ntcm, ";
-//      file << "Ntsam_level_1, ";
-//      file << "Ntsam_level_2, ";
-//      file << "Tag arrary area efficiency %, ";
+  //      file << "Ntwl, ";
+  //      file << "Ntbl, ";
+  //      file << "Ntspd, ";
+  //      file << "Ntcm, ";
+  //      file << "Ntsam_level_1, ";
+  //      file << "Ntsam_level_2, ";
+  //      file << "Tag arrary area efficiency %, ";
 
-//      file << "Resistance per unit micron (ohm-micron), ";
-//      file << "Capacitance per unit micron (fF per micron), ";
-//      file << "Unit-length wire delay (ps), ";
-//      file << "FO4 delay (ps), ";
-//      file << "delay route to bank (including crossb delay) (ps), ";
-//      file << "Crossbar delay (ps), ";
-//      file << "Dyn read energy per access from closed page (nJ), ";
-//      file << "Dyn read energy per access from open page (nJ), ";
-//      file << "Leak power of an subbank with page closed (mW), ";
-//      file << "Leak power of a subbank with page  open (mW), ";
-//      file << "Leak power of request and reply networks (mW), ";
-//      file << "Number of subbanks, ";
+  //      file << "Resistance per unit micron (ohm-micron), ";
+  //      file << "Capacitance per unit micron (fF per micron), ";
+  //      file << "Unit-length wire delay (ps), ";
+  //      file << "FO4 delay (ps), ";
+  //      file << "delay route to bank (including crossb delay) (ps), ";
+  //      file << "Crossbar delay (ps), ";
+  //      file << "Dyn read energy per access from closed page (nJ), ";
+  //      file << "Dyn read energy per access from open page (nJ), ";
+  //      file << "Leak power of an subbank with page closed (mW), ";
+  //      file << "Leak power of a subbank with page  open (mW), ";
+  //      file << "Leak power of request and reply networks (mW), ";
+  //      file << "Number of subbanks, ";
 
       file << "Number of TSVs in total, ";
       file << "Delay of TSVs (ns) worst case, ";
@@ -2473,12 +2458,12 @@ void output_data_csv_3dd(const uca_org_t & fin_res)
       //file << "tRCD, ";
       //file << "CAS latency, ";
       //file << "Precharge delay, ";
-//      file << "Perc dyn energy bitlines, ";
-//      file << "perc dyn energy wordlines, ";
-//      file << "perc dyn energy outside mat, ";
-//      file << "Area opt (perc), ";
-//      file << "Delay opt (perc), ";
-//      file << "Repeater opt (perc), ";
+  //      file << "Perc dyn energy bitlines, ";
+  //      file << "perc dyn energy wordlines, ";
+  //      file << "perc dyn energy outside mat, ";
+  //      file << "Area opt (perc), ";
+  //      file << "Delay opt (perc), ";
+  //      file << "Repeater opt (perc), ";
       //file << "Aspect ratio";
       file << "t_RRD (ns), ";
       file << "Number tiers for a row, ";
@@ -2533,7 +2518,7 @@ void output_data_csv_3dd(const uca_org_t & fin_res)
     file << g_ip->cache_sz * 1024 / g_ip->num_die_3d << ", ";
     file << g_ip->nbanks << ", ";
     file << g_ip->page_sz_bits << ", " ;
-//    file << g_ip->tag_assoc << ", ";
+  //    file << g_ip->tag_assoc << ", ";
     //file << g_ip->out_w << ", ";
     file << g_ip->burst_depth << ", ";
     file << g_ip->io_width << ", ";
@@ -2542,25 +2527,25 @@ void output_data_csv_3dd(const uca_org_t & fin_res)
     file << fin_res.data_array2->Ndbl << ", ";
     file << fin_res.data_array2->num_row_subarray << ", ";
     file << fin_res.data_array2->num_col_subarray << ", ";
-//    file << fin_res.access_time*1e+9 << ", ";
-//    file << fin_res.cycle_time*1e+9 << ", ";
-//    file << fin_res.data_array2->multisubbank_interleave_cycle_time*1e+9 << ", ";
-//    file << fin_res.data_array2->delay_request_network*1e+9 << ", ";
-//    file << fin_res.data_array2->delay_inside_mat*1e+9 <<  ", ";
-//    file << fin_res.data_array2.delay_reply_network*1e+9 << ", ";
+  //    file << fin_res.access_time*1e+9 << ", ";
+  //    file << fin_res.cycle_time*1e+9 << ", ";
+  //    file << fin_res.data_array2->multisubbank_interleave_cycle_time*1e+9 << ", ";
+  //    file << fin_res.data_array2->delay_request_network*1e+9 << ", ";
+  //    file << fin_res.data_array2->delay_inside_mat*1e+9 <<  ", ";
+  //    file << fin_res.data_array2.delay_reply_network*1e+9 << ", ";
 
-//    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
-//        {
-//    	  file << fin_res.tag_array2->access_time*1e+9 << ", ";
-//        }
-//    else
-//    {
-//    	file << 0 << ", ";
-//    }
-//    file << fin_res.data_array2->access_time*1e+9 << ", ";
-//    file << fin_res.data_array2->dram_refresh_period*1e+6 << ", ";
-//    file << fin_res.data_array2->dram_array_availability <<  ", ";
-/*    if (g_ip->fully_assoc || g_ip->pure_cam)
+  //    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
+  //        {
+  //    	  file << fin_res.tag_array2->access_time*1e+9 << ", ";
+  //        }
+  //    else
+  //    {
+  //    	file << 0 << ", ";
+  //    }
+  //    file << fin_res.data_array2->access_time*1e+9 << ", ";
+  //    file << fin_res.data_array2->dram_refresh_period*1e+6 << ", ";
+  //    file << fin_res.data_array2->dram_array_availability <<  ", ";
+  /*    if (g_ip->fully_assoc || g_ip->pure_cam)
     {
     	file << fin_res.power.searchOp.dynamic*1e+9 << ", ";
     }
@@ -2569,57 +2554,57 @@ void output_data_csv_3dd(const uca_org_t & fin_res)
     		file << "N/A" << ", ";
     }
     */
-//    file << fin_res.power.readOp.dynamic*1e+9 << ", ";
-//    file << fin_res.power.writeOp.dynamic*1e+9 << ", ";
-//    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
-//        {
-//        	file << fin_res.tag_array2->power.readOp.dynamic*1e+9 << ", ";
-//        }
-//        	else
-//        {
-//        		file << "NA" << ", ";
-//        }
-//    file << fin_res.data_array2->power.readOp.dynamic*1e+9 << ", ";
-//    if (g_ip->fully_assoc || g_ip->pure_cam)
-//        {
-//    	    file << fin_res.power.searchOp.dynamic*1000/fin_res.cycle_time << ", ";
-//        }
-//        	else
-//        {
-//        	file << fin_res.power.readOp.dynamic*1000/fin_res.cycle_time << ", ";
-//        }
+  //    file << fin_res.power.readOp.dynamic*1e+9 << ", ";
+  //    file << fin_res.power.writeOp.dynamic*1e+9 << ", ";
+  //    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
+  //        {
+  //        	file << fin_res.tag_array2->power.readOp.dynamic*1e+9 << ", ";
+  //        }
+  //        	else
+  //        {
+  //        		file << "NA" << ", ";
+  //        }
+  //    file << fin_res.data_array2->power.readOp.dynamic*1e+9 << ", ";
+  //    if (g_ip->fully_assoc || g_ip->pure_cam)
+  //        {
+  //    	    file << fin_res.power.searchOp.dynamic*1000/fin_res.cycle_time << ", ";
+  //        }
+  //        	else
+  //        {
+  //        	file << fin_res.power.readOp.dynamic*1000/fin_res.cycle_time << ", ";
+  //        }
 
-//    file <<( fin_res.power.readOp.leakage + fin_res.power.readOp.gate_leakage )*1000 << ", ";
-//    file << fin_res.leak_power_with_sleep_transistors_in_mats*1000 << ", ";
-//    file << fin_res.data_array.refresh_power / fin_res.data_array.total_power.readOp.leakage << ", ";
+  //    file <<( fin_res.power.readOp.leakage + fin_res.power.readOp.gate_leakage )*1000 << ", ";
+  //    file << fin_res.leak_power_with_sleep_transistors_in_mats*1000 << ", ";
+  //    file << fin_res.data_array.refresh_power / fin_res.data_array.total_power.readOp.leakage << ", ";
     file << fin_res.data_array2->area *1e-6 << ", ";
 
-//    file << fin_res.data_array2->Nspd << ", ";
-//    file << fin_res.data_array2->deg_bl_muxing << ", ";
-//    file << fin_res.data_array2->Ndsam_lev_1 << ", ";
-//    file << fin_res.data_array2->Ndsam_lev_2 << ", ";
+  //    file << fin_res.data_array2->Nspd << ", ";
+  //    file << fin_res.data_array2->deg_bl_muxing << ", ";
+  //    file << fin_res.data_array2->Ndsam_lev_1 << ", ";
+  //    file << fin_res.data_array2->Ndsam_lev_2 << ", ";
     file << fin_res.data_array2->area_efficiency << ", ";
-/*    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
-    {
-    file << fin_res.tag_array2->Ndwl << ", ";
-    file << fin_res.tag_array2->Ndbl << ", ";
-    file << fin_res.tag_array2->Nspd << ", ";
-    file << fin_res.tag_array2->deg_bl_muxing << ", ";
-    file << fin_res.tag_array2->Ndsam_lev_1 << ", ";
-    file << fin_res.tag_array2->Ndsam_lev_2 << ", ";
-    file << fin_res.tag_array2->area_efficiency << ", ";
-    }
-    else
-    {
-    	file << "N/A" << ", ";
-    	file << "N/A"<< ", ";
-    	file << "N/A" << ", ";
-    	file << "N/A" << ", ";
-    	file << "N/A" << ", ";
-    	file << "N/A" << ", ";
-    	file << "N/A" << ", ";
-    }
-*/
+  /*    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
+      {
+      file << fin_res.tag_array2->Ndwl << ", ";
+      file << fin_res.tag_array2->Ndbl << ", ";
+      file << fin_res.tag_array2->Nspd << ", ";
+      file << fin_res.tag_array2->deg_bl_muxing << ", ";
+      file << fin_res.tag_array2->Ndsam_lev_1 << ", ";
+      file << fin_res.tag_array2->Ndsam_lev_2 << ", ";
+      file << fin_res.tag_array2->area_efficiency << ", ";
+      }
+      else
+      {
+        file << "N/A" << ", ";
+        file << "N/A"<< ", ";
+        file << "N/A" << ", ";
+        file << "N/A" << ", ";
+        file << "N/A" << ", ";
+        file << "N/A" << ", ";
+        file << "N/A" << ", ";
+      }
+  */
     file << fin_res.data_array2->num_TSV_tot << ", ";
     file << fin_res.data_array2->delay_TSV_tot *1e9 << ", ";
     file << fin_res.data_array2->area_TSV_tot *1e-6 << ", ";
@@ -2631,20 +2616,18 @@ void output_data_csv_3dd(const uca_org_t & fin_res)
     file << fin_res.data_array2->t_CAS *1e9 << ", ";
     file << fin_res.data_array2->t_RP *1e9 << ", ";
 
-
-
-//    file << g_tp.wire_inside_mat.R_per_um << ", ";
-//    file << g_tp.wire_inside_mat.C_per_um / 1e-15 << ", ";
-//    file << g_tp.unit_len_wire_del / 1e-12 << ", ";
-//    file << g_tp.FO4 / 1e-12 << ", ";
-//    file << fin_res.data_array.delay_route_to_bank / 1e-9 << ", ";
-//    file << fin_res.data_array.delay_crossbar / 1e-9 << ", ";
-//    file << fin_res.data_array.dyn_read_energy_from_closed_page / 1e-9 << ", ";
-//    file << fin_res.data_array.dyn_read_energy_from_open_page / 1e-9 << ", ";
-//    file << fin_res.data_array.leak_power_subbank_closed_page / 1e-3 << ", ";
-//    file << fin_res.data_array.leak_power_subbank_open_page / 1e-3 << ", ";
-//    file << fin_res.data_array.leak_power_request_and_reply_networks / 1e-3 << ", ";
-//    file << fin_res.data_array.number_subbanks << ", " ;
+  //    file << g_tp.wire_inside_mat.R_per_um << ", ";
+  //    file << g_tp.wire_inside_mat.C_per_um / 1e-15 << ", ";
+  //    file << g_tp.unit_len_wire_del / 1e-12 << ", ";
+  //    file << g_tp.FO4 / 1e-12 << ", ";
+  //    file << fin_res.data_array.delay_route_to_bank / 1e-9 << ", ";
+  //    file << fin_res.data_array.delay_crossbar / 1e-9 << ", ";
+  //    file << fin_res.data_array.dyn_read_energy_from_closed_page / 1e-9 << ", ";
+  //    file << fin_res.data_array.dyn_read_energy_from_open_page / 1e-9 << ", ";
+  //    file << fin_res.data_array.leak_power_subbank_closed_page / 1e-3 << ", ";
+  //    file << fin_res.data_array.leak_power_subbank_open_page / 1e-3 << ", ";
+  //    file << fin_res.data_array.leak_power_request_and_reply_networks / 1e-3 << ", ";
+  //    file << fin_res.data_array.number_subbanks << ", " ;
     //file << fin_res.data_array.page_size_in_bits << ", " ;
 
     file << fin_res.data_array2->activate_energy * 1e9 << ", " ;
@@ -2731,25 +2714,25 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
       file << "Output width (bits), ";
       file << "Access time (ns), ";
       file << "Random cycle time (ns), ";
-//      file << "Multisubbank interleave cycle time (ns), ";
+  //      file << "Multisubbank interleave cycle time (ns), ";
 
-//      file << "Delay request network (ns), ";
-//      file << "Delay inside mat (ns), ";
-//      file << "Delay reply network (ns), ";
-//      file << "Tag array access time (ns), ";
-//      file << "Data array access time (ns), ";
-//      file << "Refresh period (microsec), ";
-//      file << "DRAM array availability (%), ";
+  //      file << "Delay request network (ns), ";
+  //      file << "Delay inside mat (ns), ";
+  //      file << "Delay reply network (ns), ";
+  //      file << "Tag array access time (ns), ";
+  //      file << "Data array access time (ns), ";
+  //      file << "Refresh period (microsec), ";
+  //      file << "DRAM array availability (%), ";
       file << "Dynamic search energy (nJ), ";
       file << "Dynamic read energy (nJ), ";
       file << "Dynamic write energy (nJ), ";
-//      file << "Tag Dynamic read energy (nJ), ";
-//      file << "Data Dynamic read energy (nJ), ";
-//      file << "Dynamic read power (mW), ";
+  //      file << "Tag Dynamic read energy (nJ), ";
+  //      file << "Data Dynamic read energy (nJ), ";
+  //      file << "Dynamic read power (mW), ";
       file << "Standby leakage per bank(mW), ";
-//      file << "Leakage per bank with leak power management (mW), ";
-//      file << "Leakage per bank with leak power management (mW), ";
-//      file << "Refresh power as percentage of standby leakage, ";
+  //      file << "Leakage per bank with leak power management (mW), ";
+  //      file << "Leakage per bank with leak power management (mW), ";
+  //      file << "Refresh power as percentage of standby leakage, ";
       file << "Area (mm2), ";
       file << "Ndwl, ";
       file << "Ndbl, ";
@@ -2766,33 +2749,33 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
       file << "Ntsam_level_2, ";
       file << "Tag arrary area efficiency %, ";
 
-//      file << "Resistance per unit micron (ohm-micron), ";
-//      file << "Capacitance per unit micron (fF per micron), ";
-//      file << "Unit-length wire delay (ps), ";
-//      file << "FO4 delay (ps), ";
-//      file << "delay route to bank (including crossb delay) (ps), ";
-//      file << "Crossbar delay (ps), ";
-//      file << "Dyn read energy per access from closed page (nJ), ";
-//      file << "Dyn read energy per access from open page (nJ), ";
-//      file << "Leak power of an subbank with page closed (mW), ";
-//      file << "Leak power of a subbank with page  open (mW), ";
-//      file << "Leak power of request and reply networks (mW), ";
-//      file << "Number of subbanks, ";
-//      file << "Page size in bits, ";
-//      file << "Activate power, ";
-//      file << "Read power, ";
-//      file << "Write power, ";
-//      file << "Precharge power, ";
-//      file << "tRCD, ";
-//      file << "CAS latency, ";
-//      file << "Precharge delay, ";
-//      file << "Perc dyn energy bitlines, ";
-//      file << "perc dyn energy wordlines, ";
-//      file << "perc dyn energy outside mat, ";
-//      file << "Area opt (perc), ";
-//      file << "Delay opt (perc), ";
-//      file << "Repeater opt (perc), ";
-//      file << "Aspect ratio";
+  //      file << "Resistance per unit micron (ohm-micron), ";
+  //      file << "Capacitance per unit micron (fF per micron), ";
+  //      file << "Unit-length wire delay (ps), ";
+  //      file << "FO4 delay (ps), ";
+  //      file << "delay route to bank (including crossb delay) (ps), ";
+  //      file << "Crossbar delay (ps), ";
+  //      file << "Dyn read energy per access from closed page (nJ), ";
+  //      file << "Dyn read energy per access from open page (nJ), ";
+  //      file << "Leak power of an subbank with page closed (mW), ";
+  //      file << "Leak power of a subbank with page  open (mW), ";
+  //      file << "Leak power of request and reply networks (mW), ";
+  //      file << "Number of subbanks, ";
+  //      file << "Page size in bits, ";
+  //      file << "Activate power, ";
+  //      file << "Read power, ";
+  //      file << "Write power, ";
+  //      file << "Precharge power, ";
+  //      file << "tRCD, ";
+  //      file << "CAS latency, ";
+  //      file << "Precharge delay, ";
+  //      file << "Perc dyn energy bitlines, ";
+  //      file << "perc dyn energy wordlines, ";
+  //      file << "perc dyn energy outside mat, ";
+  //      file << "Area opt (perc), ";
+  //      file << "Delay opt (perc), ";
+  //      file << "Repeater opt (perc), ";
+  //      file << "Aspect ratio";
       file << endl;
     }
     file << g_ip->F_sz_nm << ", ";
@@ -2802,22 +2785,22 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
     file << g_ip->out_w << ", ";
     file << fin_res.access_time*1e+9 << ", ";
     file << fin_res.cycle_time*1e+9 << ", ";
-//    file << fin_res.data_array2->multisubbank_interleave_cycle_time*1e+9 << ", ";
-//    file << fin_res.data_array2->delay_request_network*1e+9 << ", ";
-//    file << fin_res.data_array2->delay_inside_mat*1e+9 <<  ", ";
-//    file << fin_res.data_array2.delay_reply_network*1e+9 << ", ";
+  //    file << fin_res.data_array2->multisubbank_interleave_cycle_time*1e+9 << ", ";
+  //    file << fin_res.data_array2->delay_request_network*1e+9 << ", ";
+  //    file << fin_res.data_array2->delay_inside_mat*1e+9 <<  ", ";
+  //    file << fin_res.data_array2.delay_reply_network*1e+9 << ", ";
 
-//    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
-//        {
-//    	  file << fin_res.tag_array2->access_time*1e+9 << ", ";
-//        }
-//    else
-//    {
-//    	file << 0 << ", ";
-//    }
-//    file << fin_res.data_array2->access_time*1e+9 << ", ";
-//    file << fin_res.data_array2->dram_refresh_period*1e+6 << ", ";
-//    file << fin_res.data_array2->dram_array_availability <<  ", ";
+  //    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
+  //        {
+  //    	  file << fin_res.tag_array2->access_time*1e+9 << ", ";
+  //        }
+  //    else
+  //    {
+  //    	file << 0 << ", ";
+  //    }
+  //    file << fin_res.data_array2->access_time*1e+9 << ", ";
+  //    file << fin_res.data_array2->dram_refresh_period*1e+6 << ", ";
+  //    file << fin_res.data_array2->dram_array_availability <<  ", ";
     if (g_ip->fully_assoc || g_ip->pure_cam)
     {
     	file << fin_res.power.searchOp.dynamic*1e+9 << ", ";
@@ -2828,27 +2811,27 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
     }
     file << fin_res.power.readOp.dynamic*1e+9 << ", ";
     file << fin_res.power.writeOp.dynamic*1e+9 << ", ";
-//    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
-//        {
-//        	file << fin_res.tag_array2->power.readOp.dynamic*1e+9 << ", ";
-//        }
-//        	else
-//        {
-//        		file << "NA" << ", ";
-//        }
-//    file << fin_res.data_array2->power.readOp.dynamic*1e+9 << ", ";
-//    if (g_ip->fully_assoc || g_ip->pure_cam)
-//        {
-//    	    file << fin_res.power.searchOp.dynamic*1000/fin_res.cycle_time << ", ";
-//        }
-//        	else
-//        {
-//        	file << fin_res.power.readOp.dynamic*1000/fin_res.cycle_time << ", ";
-//        }
+  //    if (!(g_ip->fully_assoc || g_ip->pure_cam || g_ip->pure_ram))
+  //        {
+  //        	file << fin_res.tag_array2->power.readOp.dynamic*1e+9 << ", ";
+  //        }
+  //        	else
+  //        {
+  //        		file << "NA" << ", ";
+  //        }
+  //    file << fin_res.data_array2->power.readOp.dynamic*1e+9 << ", ";
+  //    if (g_ip->fully_assoc || g_ip->pure_cam)
+  //        {
+  //    	    file << fin_res.power.searchOp.dynamic*1000/fin_res.cycle_time << ", ";
+  //        }
+  //        	else
+  //        {
+  //        	file << fin_res.power.readOp.dynamic*1000/fin_res.cycle_time << ", ";
+  //        }
 
     file <<( fin_res.power.readOp.leakage + fin_res.power.readOp.gate_leakage )*1000 << ", ";
-//    file << fin_res.leak_power_with_sleep_transistors_in_mats*1000 << ", ";
-//    file << fin_res.data_array.refresh_power / fin_res.data_array.total_power.readOp.leakage << ", ";
+  //    file << fin_res.leak_power_with_sleep_transistors_in_mats*1000 << ", ";
+  //    file << fin_res.data_array.refresh_power / fin_res.data_array.total_power.readOp.leakage << ", ";
     file << fin_res.area*1e-6 << ", ";
 
     file << fin_res.data_array2->Ndwl << ", ";
@@ -2879,27 +2862,27 @@ void output_data_csv(const uca_org_t & fin_res, string fn)
     	file << "N/A" << ", ";
     }
 
-//    file << g_tp.wire_inside_mat.R_per_um << ", ";
-//    file << g_tp.wire_inside_mat.C_per_um / 1e-15 << ", ";
-//    file << g_tp.unit_len_wire_del / 1e-12 << ", ";
-//    file << g_tp.FO4 / 1e-12 << ", ";
-//    file << fin_res.data_array.delay_route_to_bank / 1e-9 << ", ";
-//    file << fin_res.data_array.delay_crossbar / 1e-9 << ", ";
-//    file << fin_res.data_array.dyn_read_energy_from_closed_page / 1e-9 << ", ";
-//    file << fin_res.data_array.dyn_read_energy_from_open_page / 1e-9 << ", ";
-//    file << fin_res.data_array.leak_power_subbank_closed_page / 1e-3 << ", ";
-//    file << fin_res.data_array.leak_power_subbank_open_page / 1e-3 << ", ";
-//    file << fin_res.data_array.leak_power_request_and_reply_networks / 1e-3 << ", ";
-//    file << fin_res.data_array.number_subbanks << ", " ;
-//    file << fin_res.data_array.page_size_in_bits << ", " ;
-//    file << fin_res.data_array.activate_energy * 1e9 << ", " ;
-//    file << fin_res.data_array.read_energy * 1e9 << ", " ;
-//    file << fin_res.data_array.write_energy * 1e9 << ", " ;
-//    file << fin_res.data_array.precharge_energy * 1e9 << ", " ;
-//    file << fin_res.data_array.trcd * 1e9 << ", " ;
-//    file << fin_res.data_array.cas_latency * 1e9 << ", " ;
-//    file << fin_res.data_array.precharge_delay * 1e9 << ", " ;
-//    file << fin_res.data_array.all_banks_height / fin_res.data_array.all_banks_width;
+  //    file << g_tp.wire_inside_mat.R_per_um << ", ";
+  //    file << g_tp.wire_inside_mat.C_per_um / 1e-15 << ", ";
+  //    file << g_tp.unit_len_wire_del / 1e-12 << ", ";
+  //    file << g_tp.FO4 / 1e-12 << ", ";
+  //    file << fin_res.data_array.delay_route_to_bank / 1e-9 << ", ";
+  //    file << fin_res.data_array.delay_crossbar / 1e-9 << ", ";
+  //    file << fin_res.data_array.dyn_read_energy_from_closed_page / 1e-9 << ", ";
+  //    file << fin_res.data_array.dyn_read_energy_from_open_page / 1e-9 << ", ";
+  //    file << fin_res.data_array.leak_power_subbank_closed_page / 1e-3 << ", ";
+  //    file << fin_res.data_array.leak_power_subbank_open_page / 1e-3 << ", ";
+  //    file << fin_res.data_array.leak_power_request_and_reply_networks / 1e-3 << ", ";
+  //    file << fin_res.data_array.number_subbanks << ", " ;
+  //    file << fin_res.data_array.page_size_in_bits << ", " ;
+  //    file << fin_res.data_array.activate_energy * 1e9 << ", " ;
+  //    file << fin_res.data_array.read_energy * 1e9 << ", " ;
+  //    file << fin_res.data_array.write_energy * 1e9 << ", " ;
+  //    file << fin_res.data_array.precharge_energy * 1e9 << ", " ;
+  //    file << fin_res.data_array.trcd * 1e9 << ", " ;
+  //    file << fin_res.data_array.cas_latency * 1e9 << ", " ;
+  //    file << fin_res.data_array.precharge_delay * 1e9 << ", " ;
+  //    file << fin_res.data_array.all_banks_height / fin_res.data_array.all_banks_width;
     file<<endl;
   }
   file.close();
@@ -3736,7 +3719,7 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
 //McPAT's plain interface, please keep !!!
 uca_org_t cacti_interface(InputParameter  * const local_interface)
 {
-//  g_ip = new InputParameter();
+  //  g_ip = new InputParameter();
   //g_ip->add_ecc_b_ = true;
 
   uca_org_t fin_res;
@@ -3744,113 +3727,112 @@ uca_org_t cacti_interface(InputParameter  * const local_interface)
 
   g_ip = local_interface;
 
-//  g_ip->data_arr_ram_cell_tech_type    = data_arr_ram_cell_tech_flavor_in;
-//  g_ip->data_arr_peri_global_tech_type = data_arr_peri_global_tech_flavor_in;
-//  g_ip->tag_arr_ram_cell_tech_type     = tag_arr_ram_cell_tech_flavor_in;
-//  g_ip->tag_arr_peri_global_tech_type  = tag_arr_peri_global_tech_flavor_in;
-//
-//  g_ip->ic_proj_type     = interconnect_projection_type_in;
-//  g_ip->wire_is_mat_type = wire_inside_mat_type_in;
-//  g_ip->wire_os_mat_type = wire_outside_mat_type_in;
-//  g_ip->burst_len        = BURST_LENGTH_in;
-//  g_ip->int_prefetch_w   = INTERNAL_PREFETCH_WIDTH_in;
-//  g_ip->page_sz_bits     = PAGE_SIZE_BITS_in;
-//
-//  g_ip->cache_sz            = cache_size;
-//  g_ip->line_sz             = line_size;
-//  g_ip->assoc               = associativity;
-//  g_ip->nbanks              = banks;
-//  g_ip->out_w               = output_width;
-//  g_ip->specific_tag        = specific_tag;
-//  if (tag_width == 0) {
-//    g_ip->tag_w = 42;
-//  }
-//  else {
-//    g_ip->tag_w               = tag_width;
-//  }
-//
-//  g_ip->access_mode         = access_mode;
-//  g_ip->delay_wt = obj_func_delay;
-//  g_ip->dynamic_power_wt = obj_func_dynamic_power;
-//  g_ip->leakage_power_wt = obj_func_leakage_power;
-//  g_ip->area_wt = obj_func_area;
-//  g_ip->cycle_time_wt    = obj_func_cycle_time;
-//  g_ip->delay_dev = dev_func_delay;
-//  g_ip->dynamic_power_dev = dev_func_dynamic_power;
-//  g_ip->leakage_power_dev = dev_func_leakage_power;
-//  g_ip->area_dev = dev_func_area;
-//  g_ip->cycle_time_dev    = dev_func_cycle_time;
-//  g_ip->temp = temp;
-//
-//  g_ip->F_sz_nm         = tech_node;
-//  g_ip->F_sz_um         = tech_node / 1000;
-//  g_ip->is_main_mem     = (main_mem != 0) ? true : false;
-//  g_ip->is_cache        = (cache ==1) ? true : false;
-//  g_ip->pure_ram        = (cache ==0) ? true : false;
-//  g_ip->pure_cam        = (cache ==2) ? true : false;
-//  g_ip->rpters_in_htree = (REPEATERS_IN_HTREE_SEGMENTS_in != 0) ? true : false;
-//  g_ip->ver_htree_wires_over_array = VERTICAL_HTREE_WIRES_OVER_THE_ARRAY_in;
-//  g_ip->broadcast_addr_din_over_ver_htrees = BROADCAST_ADDR_DATAIN_OVER_VERTICAL_HTREES_in;
-//
-//  g_ip->num_rw_ports    = rw_ports;
-//  g_ip->num_rd_ports    = excl_read_ports;
-//  g_ip->num_wr_ports    = excl_write_ports;
-//  g_ip->num_se_rd_ports = single_ended_read_ports;
-//  g_ip->num_search_ports = search_ports;
-//
-//  g_ip->print_detail = 1;
-//    g_ip->nuca = 0;
-//    g_ip->is_cache=true;
-//
-//  if (force_wiretype == 0)
-//  {
-//	  g_ip->wt = Global;
-//      g_ip->force_wiretype = false;
-//  }
-//  else
-//  {   g_ip->force_wiretype = true;
-//	  if (wiretype==10) {
-//		  g_ip->wt = Global_10;
-//	        }
-//	  if (wiretype==20) {
-//		  g_ip->wt = Global_20;
-//	        }
-//	  if (wiretype==30) {
-//		  g_ip->wt = Global_30;
-//	        }
-//	  if (wiretype==5) {
-//	      g_ip->wt = Global_5;
-//	        }
-//	  if (wiretype==0) {
-//		  g_ip->wt = Low_swing;
-//	  }
-//  }
-//  //g_ip->wt = Global_5;
-//  if (force_config == 0)
-//    {
-//  	  g_ip->force_cache_config = false;
-//    }
-//    else
-//    {
-//    	g_ip->force_cache_config = true;
-//    	g_ip->ndbl=ndbl;
-//    	g_ip->ndwl=ndwl;
-//    	g_ip->nspd=nspd;
-//    	g_ip->ndcm=ndcm;
-//    	g_ip->ndsam1=ndsam1;
-//    	g_ip->ndsam2=ndsam2;
-//
-//
-//    }
-//
-//  if (ecc==0){
-//	  g_ip->add_ecc_b_=false;
-//  }
-//  else
-//  {
-//	  g_ip->add_ecc_b_=true;
-//  }
-
+  //  g_ip->data_arr_ram_cell_tech_type    = data_arr_ram_cell_tech_flavor_in;
+  //  g_ip->data_arr_peri_global_tech_type = data_arr_peri_global_tech_flavor_in;
+  //  g_ip->tag_arr_ram_cell_tech_type     = tag_arr_ram_cell_tech_flavor_in;
+  //  g_ip->tag_arr_peri_global_tech_type  = tag_arr_peri_global_tech_flavor_in;
+  //
+  //  g_ip->ic_proj_type     = interconnect_projection_type_in;
+  //  g_ip->wire_is_mat_type = wire_inside_mat_type_in;
+  //  g_ip->wire_os_mat_type = wire_outside_mat_type_in;
+  //  g_ip->burst_len        = BURST_LENGTH_in;
+  //  g_ip->int_prefetch_w   = INTERNAL_PREFETCH_WIDTH_in;
+  //  g_ip->page_sz_bits     = PAGE_SIZE_BITS_in;
+  //
+  //  g_ip->cache_sz            = cache_size;
+  //  g_ip->line_sz             = line_size;
+  //  g_ip->assoc               = associativity;
+  //  g_ip->nbanks              = banks;
+  //  g_ip->out_w               = output_width;
+  //  g_ip->specific_tag        = specific_tag;
+  //  if (tag_width == 0) {
+  //    g_ip->tag_w = 42;
+  //  }
+  //  else {
+  //    g_ip->tag_w               = tag_width;
+  //  }
+  //
+  //  g_ip->access_mode         = access_mode;
+  //  g_ip->delay_wt = obj_func_delay;
+  //  g_ip->dynamic_power_wt = obj_func_dynamic_power;
+  //  g_ip->leakage_power_wt = obj_func_leakage_power;
+  //  g_ip->area_wt = obj_func_area;
+  //  g_ip->cycle_time_wt    = obj_func_cycle_time;
+  //  g_ip->delay_dev = dev_func_delay;
+  //  g_ip->dynamic_power_dev = dev_func_dynamic_power;
+  //  g_ip->leakage_power_dev = dev_func_leakage_power;
+  //  g_ip->area_dev = dev_func_area;
+  //  g_ip->cycle_time_dev    = dev_func_cycle_time;
+  //  g_ip->temp = temp;
+  //
+  //  g_ip->F_sz_nm         = tech_node;
+  //  g_ip->F_sz_um         = tech_node / 1000;
+  //  g_ip->is_main_mem     = (main_mem != 0) ? true : false;
+  //  g_ip->is_cache        = (cache ==1) ? true : false;
+  //  g_ip->pure_ram        = (cache ==0) ? true : false;
+  //  g_ip->pure_cam        = (cache ==2) ? true : false;
+  //  g_ip->rpters_in_htree = (REPEATERS_IN_HTREE_SEGMENTS_in != 0) ? true : false;
+  //  g_ip->ver_htree_wires_over_array = VERTICAL_HTREE_WIRES_OVER_THE_ARRAY_in;
+  //  g_ip->broadcast_addr_din_over_ver_htrees = BROADCAST_ADDR_DATAIN_OVER_VERTICAL_HTREES_in;
+  //
+  //  g_ip->num_rw_ports    = rw_ports;
+  //  g_ip->num_rd_ports    = excl_read_ports;
+  //  g_ip->num_wr_ports    = excl_write_ports;
+  //  g_ip->num_se_rd_ports = single_ended_read_ports;
+  //  g_ip->num_search_ports = search_ports;
+  //
+  //  g_ip->print_detail = 1;
+  //    g_ip->nuca = 0;
+  //    g_ip->is_cache=true;
+  //
+  //  if (force_wiretype == 0)
+  //  {
+  //	  g_ip->wt = Global;
+  //      g_ip->force_wiretype = false;
+  //  }
+  //  else
+  //  {   g_ip->force_wiretype = true;
+  //	  if (wiretype==10) {
+  //		  g_ip->wt = Global_10;
+  //	        }
+  //	  if (wiretype==20) {
+  //		  g_ip->wt = Global_20;
+  //	        }
+  //	  if (wiretype==30) {
+  //		  g_ip->wt = Global_30;
+  //	        }
+  //	  if (wiretype==5) {
+  //	      g_ip->wt = Global_5;
+  //	        }
+  //	  if (wiretype==0) {
+  //		  g_ip->wt = Low_swing;
+  //	  }
+  //  }
+  //  //g_ip->wt = Global_5;
+  //  if (force_config == 0)
+  //    {
+  //  	  g_ip->force_cache_config = false;
+  //    }
+  //    else
+  //    {
+  //    	g_ip->force_cache_config = true;
+  //    	g_ip->ndbl=ndbl;
+  //    	g_ip->ndwl=ndwl;
+  //    	g_ip->nspd=nspd;
+  //    	g_ip->ndcm=ndcm;
+  //    	g_ip->ndsam1=ndsam1;
+  //    	g_ip->ndsam2=ndsam2;
+  //
+  //
+  //    }
+  //
+  //  if (ecc==0){
+  //	  g_ip->add_ecc_b_=false;
+  //  }
+  //  else
+  //  {
+  //	  g_ip->add_ecc_b_=true;
+  //  }
 
   g_ip->error_checking();
 
@@ -3859,9 +3841,9 @@ uca_org_t cacti_interface(InputParameter  * const local_interface)
 
   solve(&fin_res);
 
-//  g_ip->display_ip();
-//  output_UCA(&fin_res);
-//  output_data_csv(fin_res);
+  //  g_ip->display_ip();
+  //  output_UCA(&fin_res);
+  //  output_data_csv(fin_res);
 
  // delete (g_ip);
 
@@ -3880,112 +3862,111 @@ uca_org_t init_interface(InputParameter* const local_interface)
    g_ip = local_interface;
 
 
-//  g_ip->data_arr_ram_cell_tech_type    = data_arr_ram_cell_tech_flavor_in;
-//  g_ip->data_arr_peri_global_tech_type = data_arr_peri_global_tech_flavor_in;
-//  g_ip->tag_arr_ram_cell_tech_type     = tag_arr_ram_cell_tech_flavor_in;
-//  g_ip->tag_arr_peri_global_tech_type  = tag_arr_peri_global_tech_flavor_in;
-//
-//  g_ip->ic_proj_type     = interconnect_projection_type_in;
-//  g_ip->wire_is_mat_type = wire_inside_mat_type_in;
-//  g_ip->wire_os_mat_type = wire_outside_mat_type_in;
-//  g_ip->burst_len        = BURST_LENGTH_in;
-//  g_ip->int_prefetch_w   = INTERNAL_PREFETCH_WIDTH_in;
-//  g_ip->page_sz_bits     = PAGE_SIZE_BITS_in;
-//
-//  g_ip->cache_sz            = cache_size;
-//  g_ip->line_sz             = line_size;
-//  g_ip->assoc               = associativity;
-//  g_ip->nbanks              = banks;
-//  g_ip->out_w               = output_width;
-//  g_ip->specific_tag        = specific_tag;
-//  if (tag_width == 0) {
-//    g_ip->tag_w = 42;
-//  }
-//  else {
-//    g_ip->tag_w               = tag_width;
-//  }
-//
-//  g_ip->access_mode         = access_mode;
-//  g_ip->delay_wt = obj_func_delay;
-//  g_ip->dynamic_power_wt = obj_func_dynamic_power;
-//  g_ip->leakage_power_wt = obj_func_leakage_power;
-//  g_ip->area_wt = obj_func_area;
-//  g_ip->cycle_time_wt    = obj_func_cycle_time;
-//  g_ip->delay_dev = dev_func_delay;
-//  g_ip->dynamic_power_dev = dev_func_dynamic_power;
-//  g_ip->leakage_power_dev = dev_func_leakage_power;
-//  g_ip->area_dev = dev_func_area;
-//  g_ip->cycle_time_dev    = dev_func_cycle_time;
-//  g_ip->temp = temp;
-//
-//  g_ip->F_sz_nm         = tech_node;
-//  g_ip->F_sz_um         = tech_node / 1000;
-//  g_ip->is_main_mem     = (main_mem != 0) ? true : false;
-//  g_ip->is_cache        = (cache ==1) ? true : false;
-//  g_ip->pure_ram        = (cache ==0) ? true : false;
-//  g_ip->pure_cam        = (cache ==2) ? true : false;
-//  g_ip->rpters_in_htree = (REPEATERS_IN_HTREE_SEGMENTS_in != 0) ? true : false;
-//  g_ip->ver_htree_wires_over_array = VERTICAL_HTREE_WIRES_OVER_THE_ARRAY_in;
-//  g_ip->broadcast_addr_din_over_ver_htrees = BROADCAST_ADDR_DATAIN_OVER_VERTICAL_HTREES_in;
-//
-//  g_ip->num_rw_ports    = rw_ports;
-//  g_ip->num_rd_ports    = excl_read_ports;
-//  g_ip->num_wr_ports    = excl_write_ports;
-//  g_ip->num_se_rd_ports = single_ended_read_ports;
-//  g_ip->num_search_ports = search_ports;
-//
-//  g_ip->print_detail = 1;
-//  g_ip->nuca = 0;
-//
-//  if (force_wiretype == 0)
-//  {
-//	  g_ip->wt = Global;
-//      g_ip->force_wiretype = false;
-//  }
-//  else
-//  {   g_ip->force_wiretype = true;
-//	  if (wiretype==10) {
-//		  g_ip->wt = Global_10;
-//	        }
-//	  if (wiretype==20) {
-//		  g_ip->wt = Global_20;
-//	        }
-//	  if (wiretype==30) {
-//		  g_ip->wt = Global_30;
-//	        }
-//	  if (wiretype==5) {
-//	      g_ip->wt = Global_5;
-//	        }
-//	  if (wiretype==0) {
-//		  g_ip->wt = Low_swing;
-//	  }
-//  }
-//  //g_ip->wt = Global_5;
-//  if (force_config == 0)
-//    {
-//  	  g_ip->force_cache_config = false;
-//    }
-//    else
-//    {
-//    	g_ip->force_cache_config = true;
-//    	g_ip->ndbl=ndbl;
-//    	g_ip->ndwl=ndwl;
-//    	g_ip->nspd=nspd;
-//    	g_ip->ndcm=ndcm;
-//    	g_ip->ndsam1=ndsam1;
-//    	g_ip->ndsam2=ndsam2;
-//
-//
-//    }
-//
-//  if (ecc==0){
-//	  g_ip->add_ecc_b_=false;
-//  }
-//  else
-//  {
-//	  g_ip->add_ecc_b_=true;
-//  }
-
+  //  g_ip->data_arr_ram_cell_tech_type    = data_arr_ram_cell_tech_flavor_in;
+  //  g_ip->data_arr_peri_global_tech_type = data_arr_peri_global_tech_flavor_in;
+  //  g_ip->tag_arr_ram_cell_tech_type     = tag_arr_ram_cell_tech_flavor_in;
+  //  g_ip->tag_arr_peri_global_tech_type  = tag_arr_peri_global_tech_flavor_in;
+  //
+  //  g_ip->ic_proj_type     = interconnect_projection_type_in;
+  //  g_ip->wire_is_mat_type = wire_inside_mat_type_in;
+  //  g_ip->wire_os_mat_type = wire_outside_mat_type_in;
+  //  g_ip->burst_len        = BURST_LENGTH_in;
+  //  g_ip->int_prefetch_w   = INTERNAL_PREFETCH_WIDTH_in;
+  //  g_ip->page_sz_bits     = PAGE_SIZE_BITS_in;
+  //
+  //  g_ip->cache_sz            = cache_size;
+  //  g_ip->line_sz             = line_size;
+  //  g_ip->assoc               = associativity;
+  //  g_ip->nbanks              = banks;
+  //  g_ip->out_w               = output_width;
+  //  g_ip->specific_tag        = specific_tag;
+  //  if (tag_width == 0) {
+  //    g_ip->tag_w = 42;
+  //  }
+  //  else {
+  //    g_ip->tag_w               = tag_width;
+  //  }
+  //
+  //  g_ip->access_mode         = access_mode;
+  //  g_ip->delay_wt = obj_func_delay;
+  //  g_ip->dynamic_power_wt = obj_func_dynamic_power;
+  //  g_ip->leakage_power_wt = obj_func_leakage_power;
+  //  g_ip->area_wt = obj_func_area;
+  //  g_ip->cycle_time_wt    = obj_func_cycle_time;
+  //  g_ip->delay_dev = dev_func_delay;
+  //  g_ip->dynamic_power_dev = dev_func_dynamic_power;
+  //  g_ip->leakage_power_dev = dev_func_leakage_power;
+  //  g_ip->area_dev = dev_func_area;
+  //  g_ip->cycle_time_dev    = dev_func_cycle_time;
+  //  g_ip->temp = temp;
+  //
+  //  g_ip->F_sz_nm         = tech_node;
+  //  g_ip->F_sz_um         = tech_node / 1000;
+  //  g_ip->is_main_mem     = (main_mem != 0) ? true : false;
+  //  g_ip->is_cache        = (cache ==1) ? true : false;
+  //  g_ip->pure_ram        = (cache ==0) ? true : false;
+  //  g_ip->pure_cam        = (cache ==2) ? true : false;
+  //  g_ip->rpters_in_htree = (REPEATERS_IN_HTREE_SEGMENTS_in != 0) ? true : false;
+  //  g_ip->ver_htree_wires_over_array = VERTICAL_HTREE_WIRES_OVER_THE_ARRAY_in;
+  //  g_ip->broadcast_addr_din_over_ver_htrees = BROADCAST_ADDR_DATAIN_OVER_VERTICAL_HTREES_in;
+  //
+  //  g_ip->num_rw_ports    = rw_ports;
+  //  g_ip->num_rd_ports    = excl_read_ports;
+  //  g_ip->num_wr_ports    = excl_write_ports;
+  //  g_ip->num_se_rd_ports = single_ended_read_ports;
+  //  g_ip->num_search_ports = search_ports;
+  //
+  //  g_ip->print_detail = 1;
+  //  g_ip->nuca = 0;
+  //
+  //  if (force_wiretype == 0)
+  //  {
+  //	  g_ip->wt = Global;
+  //      g_ip->force_wiretype = false;
+  //  }
+  //  else
+  //  {   g_ip->force_wiretype = true;
+  //	  if (wiretype==10) {
+  //		  g_ip->wt = Global_10;
+  //	        }
+  //	  if (wiretype==20) {
+  //		  g_ip->wt = Global_20;
+  //	        }
+  //	  if (wiretype==30) {
+  //		  g_ip->wt = Global_30;
+  //	        }
+  //	  if (wiretype==5) {
+  //	      g_ip->wt = Global_5;
+  //	        }
+  //	  if (wiretype==0) {
+  //		  g_ip->wt = Low_swing;
+  //	  }
+  //  }
+  //  //g_ip->wt = Global_5;
+  //  if (force_config == 0)
+  //    {
+  //  	  g_ip->force_cache_config = false;
+  //    }
+  //    else
+  //    {
+  //    	g_ip->force_cache_config = true;
+  //    	g_ip->ndbl=ndbl;
+  //    	g_ip->ndwl=ndwl;
+  //    	g_ip->nspd=nspd;
+  //    	g_ip->ndcm=ndcm;
+  //    	g_ip->ndsam1=ndsam1;
+  //    	g_ip->ndsam2=ndsam2;
+  //
+  //
+  //    }
+  //
+  //  if (ecc==0){
+  //	  g_ip->add_ecc_b_=false;
+  //  }
+  //  else
+  //  {
+  //	  g_ip->add_ecc_b_=true;
+  //  }
 
   g_ip->error_checking();
 
