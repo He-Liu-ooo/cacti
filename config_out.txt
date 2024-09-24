@@ -1,0 +1,151 @@
+========================== RAM Properties ==========================
+Data array cell type                    : comm-dram
+Data array peripheral type              : itrs-lstp
+Tag array cell type                     : itrs-hp
+Tag array peripheral type               : itrs-hp
+
+Wire signaling                          : 1
+Wire type                               : Global_30
+Interconnect projection (0: aggressive) : 1
+Wire inside mat (0: local, 2: global)   : 1
+Wire outside mat (2: global)            : 2
+Burst length                            : 4
+Internal prefetch width                 : 1
+Page size bits                          : 8192
+
+Number of dies                          : 4
+DRAM capacity total byte (Cache size)   : 8
+Block size                              : 128
+Associativity                           : 1
+Cache banks (UCA)                       : 8
+Output width                            : 64
+Specific tag                            : 0
+Tag width                               : 42
+
+Access mode                             : fast
+Design objective (UCA wt):
++ delay_wt                              : 0
++ dynamic_power_wt                      : 0
++ leakage_power_wt                      : 0
++ cycle_time_wt                         : 0
++ area_wt                               : 100
+Design objective (UCA dev): 
++ delay_dev                             : 50
++ dynamic_power_dev                     : 100000
++ leakage_power_dev                     : 100000
++ cycle_time_dev                        : 100000
++ area_dev                              : 1000000
+Temperature                             : 350
+
+Optimization target                     : ed=0
+
+Technology                              : 0.05
+Model as memory                         : 1
+Model is cache                          : 0
+array type                              : Scratch RAM
+Repeaters in htree segments             : 0
+Vertical htree wires over the array     : 0
+Broadcast adder detain over vertical htrees: 0
+
+Cache level (0: L2)                     : 1
+Read write ports                        : 1
+Read only ports                         : 0
+Write only ports                        : 0
+Single ended read ports                 : 0
+Search ports                            : 0
+
+Nuca (should be 0)                      : 0
+
+Force cache config                      : 1
+Ndbl                                    : 32
+Ndwl                                    : 16
+Nspd                                    : 1
+Ndsam1                                  : 1
+Ndsam2                                  : 1
+Ndcm                                    : 1
+ECC overhead                            : 1
+
+Model as 3D memory                      : 1
+burst_depth                             : 8
+io_width                                : 4
+sys_freq_MHz                            : 677
+TSV_proj_type (TSV is subarray type/TSV OS bank type): industrial conservative
+Partition granularity                   : 0
+Fine gran bank level                    : 0
+num_tier_row_sprd                       : 1
+num_tier_col_sprd                       : 1
+
+===================== CACTI-3DD Irrelevant Properties ===================
+Nuca bank                               : 0
+Force nuca bank                         : 0
+Power gated                             : 0
+Array power gated                       : 0
+WL power gated                          : 0
+CL power gated                          : 0
+Interconnect power gated                : 0
+Bitline floating                        : 0
+Power Gating Performance Loss           : 0
+CLDriver vertical                       : 1
+Bus bandwidth                           : 0
+Duty cycle                              : 0
+Memory density                          : 0
+Activity dq                             : 1
+Activity ca                             : 0.5
+Bus frequency                           : 0
+num_dq                                  : 72
+num_dqs                                 : 18
+num_ca                                  : 25
+num_clk                                 : 2
+num_mem_dq                              : 2
+Memory data width                       : 8
+rtt_value                               : 0
+ron_value                               : 0
+tflight_value                           : 0
+
+Addr timing                             : 1
+iostate                                 : WRITE
+dram_ecc                                : NO_ECC
+io_type                                 : DDR3
+dram_dimm                               : UDIMM
+DIMM model                              : JUST_UDIMM
+
+Number of BoBs                          : 0
+Number of channels per BoB              : 0
+Capacity                                : 0
+
+First metric                            : Bandwidth
+Second metric                           : Bandwidth
+Third metric                            : Bandwidth
+
+Low Power Permitted                     : 0
+Load                                    : 0
+Row buffer hit rate                     : 0
+Read to write ratio                     : 0
+Same bw in BoB                          : 0
+Mirror in BoB                           : 0
+Total power                             : 0
+
+obj_func_dyn_energy                     : 0
+obj_func_dyn_power                      : 0
+obj_func_leak_power                     : 0
+obj_func_cycle_t                        : 0
+ram_cell_tech_type                      : 0
+peri_global_tech_type                   : 0
+nuca_cache_size                         : 0
+fast_access                             : 1
+block_sz                                : 128
+tag_assoc                               : 1
+data_assoc                              : 1
+is_seq_acc                              : 0
+fully_assoc                             : 0
+nsets                                   : 0
+throughput                              : 0
+latency                                 : 0
+pipelinable                             : 0
+pipeline_stages                         : 0
+per_stage_vector                        : 0
+with_clock_grid                         : 0
+print_detail_debug                      : 1
+print_detail                            : 1
+print_input_args                        : 1
+verbose                                 : 1

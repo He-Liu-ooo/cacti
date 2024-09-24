@@ -41,6 +41,7 @@
 //#include "area.h"
 #include <cmath>
 #include <iostream>
+#include <fstream>
 #include <list>
 
 
@@ -72,6 +73,7 @@ class TSV : public Component
 	void compute_area();
 	void compute_delay();
     void print_TSV();
+    void hl_print_TSV(const string & stats_output_path);
 
     Area TSV_metal_area;
     Area Buffer_area;

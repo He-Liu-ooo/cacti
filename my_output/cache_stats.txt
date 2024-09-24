@@ -1,0 +1,19 @@
+
+TSV Properties:
+
+  Delay Optimal -  
+	TSV Cap: -nan fF 
+	TSV Res: 100 mOhm 
+	Number of Buffer Chain stages - 1 
+	Delay - -nan (ns)  
+	PowerD - -nan (nJ) 
+	PowerL - 2.7442e-05 (mW) 
+	PowerLgate - 4.61093e-06 (mW)
+ 
+	Buffer  Area: 0.803723 um2 
+	Buffer Height: 4.5 um 
+	Buffer Width: 0.178605 um 
+	TSV metal area: 9.34822 um2 
+	TSV minimum occupied area: 47.61 um2 
+	Total area: 47.61 um2
+

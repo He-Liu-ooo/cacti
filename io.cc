@@ -1582,6 +1582,24 @@ powerDef operator*(const powerDef & x, double const * const y)
 
 uca_org_t cacti_interface(const string & infile_name)
 {
+  cout << "\033[34mIn cacti_interface() with file input.\033[0m" << endl;
+
+  size_t lastSlas = infile_name.find_last_of("/\\");
+  size_t lastDot = infile_name.find_last_of(".");
+  string cfg_file_name = infile_name.substr(lastSlas + 1, lastDot - lastSlas - 1);
+  string cfg_output_path = "./my_output/" + cfg_file_name + "_cfg.txt";
+  string stats_output_path = "./my_output/" + cfg_file_name + "_stats.txt";
+  
+  ofstream outFile(cfg_output_path, ios::trunc);
+  if (!outFile) {
+    cerr << "\033[31mFail to open file:\033[0m " << cfg_output_path << endl;
+  }
+  outFile.close();
+  outFile.open(stats_output_path, ios::trunc);
+  if (!outFile) {
+    cerr << "\033[31mFail to open file:\033[0m " << stats_output_path << endl;
+  }
+  outFile.close();
 
 	//cout<<"TSV_proj_type: " << g_ip->TSV_proj_type << endl;
   uca_org_t fin_res;
@@ -1590,10 +1608,19 @@ uca_org_t cacti_interface(const string & infile_name)
 
   g_ip = new InputParameter();
   g_ip->parse_cfg(infile_name);
-  if(!g_ip->error_checking())
+  g_ip->tsv_is_subarray_type = g_ip->TSV_proj_type;
+  g_ip->tsv_os_bank_type = g_ip->TSV_proj_type;
+  if(g_ip->partition_gran == 3)
+	  g_ip->fine_gran_bank_lvl = true;
+  else
+	  g_ip->fine_gran_bank_lvl = false;
+  if(!g_ip->error_checking()) {
+    cout << "\033[31mError checking FAIL!\033[0m" << endl;
 	  exit(0);
+  } else {
+    cout << "\033[32mError checking PASS!\033[0m" << endl;
+  }
  // if (g_ip->print_input_args)
-  g_ip->hl_display_ip("config_out.txt");
 	
 
   init_tech_params(g_ip->F_sz_um, false);
@@ -1607,10 +1634,12 @@ uca_org_t cacti_interface(const string & infile_name)
   g_ip->tsv_is_subarray_type = g_ip->TSV_proj_type;
   g_ip->tsv_os_bank_type = g_ip->TSV_proj_type;
   TSV tsv_test(Coarse);// ********* double len_ /* in um*/, 	double diam_, 	double TSV_pitch_,
-  if(g_ip->print_detail_debug)
-  {
-	  tsv_test.print_TSV();
-  }
+
+  g_ip->hl_display_ip(cfg_output_path);
+	tsv_test.hl_print_TSV(stats_output_path);
+
+  // tsv_test.print_TSV();
+  
 
 //  For HighRadix Only
 //  ////  Wire wirea(g_ip->wt, 1000);

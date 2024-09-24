@@ -238,5 +238,33 @@ void TSV::print_TSV()
 
 }
 
+void TSV::hl_print_TSV(const string & stats_output_path)
+{
+	ofstream outfile(stats_output_path, ios::app);
+  if (!outfile) {
+    cerr << "Fail to open file: " << stats_output_path << endl;
+  }
+
+  outfile << "\nTSV Properties:\n\n";
+  outfile << "  Delay Optimal - "<<
+  	" \n\tTSV Cap: " << cap * 1e15 << " fF" <<
+  	" \n\tTSV Res: " << res * 1e3 << " mOhm"<<
+    " \n\tNumber of Buffer Chain stages - " << num_gates <<
+    " \n\tDelay - " << delay * 1e9 <<  " (ns) "
+    " \n\tPowerD - " << power.readOp.dynamic * 1e9<< " (nJ)"
+    " \n\tPowerL - " << power.readOp.leakage * 1e3<< " (mW)"
+    " \n\tPowerLgate - " << power.readOp.gate_leakage * 1e3<< " (mW)\n" <<
+    " \n\tBuffer  Area: " << Buffer_area.get_area() << " um2" <<
+    " \n\tBuffer Height: " << Buffer_area.h << " um" <<
+    " \n\tBuffer Width: " << Buffer_area.w << " um" <<
+    " \n\tTSV metal area: " << TSV_metal_area.get_area() << " um2" <<
+    " \n\tTSV minimum occupied area: " <<min_area << " um2"<<
+    " \n\tTotal area: " << area.get_area() << " um2";
+  outfile <<endl;
+  outfile <<endl;
+	outfile.close();
+
+}
+
 
 

@@ -1,0 +1,144 @@
+========================== RAM Properties ==========================
+Data array cell type                    : itrs-hp
+Data array peripheral type              : itrs-hp
+Tag array cell type                     : itrs-hp
+Tag array peripheral type               : itrs-hp
+
+Wire signaling                          : 1
+Wire type                               : Global_30
+Interconnect projection (0: aggressive) : 1
+Wire inside mat (0: local, 2: global)   : 1
+Wire outside mat (2: global)            : 1
+Burst length                            : 8
+Internal prefetch width                 : 8
+Page size bits                          : 8192
+
+Number of dies                          : 0
+DRAM capacity total byte (Cache size)   : 131072
+Block size                              : 64
+Associativity                           : 2
+Cache banks (UCA)                       : 1
+Output width                            : 512
+Specific tag                            : 0
+Tag width                               : 42
+
+Access mode                             : normal
+Design objective (UCA wt):
++ delay_wt                              : 0
++ dynamic_power_wt                      : 0
++ leakage_power_wt                      : 0
++ cycle_time_wt                         : 100
++ area_wt                               : 0
+Design objective (UCA dev): 
++ delay_dev                             : 20
++ dynamic_power_dev                     : 100000
++ leakage_power_dev                     : 100000
++ cycle_time_dev                        : 100000
++ area_dev                              : 100000
+Temperature                             : 360
+
+Optimization target                     : ED^2
+
+Technology                              : 0.09
+Model as memory                         : 0
+Model is cache                          : 1
+Repeaters in htree segments             : 0
+Vertical htree wires over the array     : 0
+Broadcast adder detain over vertical htrees: 0
+
+Cache level (0: L2)                     : 1
+Read write ports                        : 1
+Read only ports                         : 0
+Write only ports                        : 0
+Single ended read ports                 : 0
+Search ports                            : 0
+
+Nuca (should be 0)                      : 0
+
+Force cache config                      : 0
+ECC overhead                            : 1
+
+Model as 3D memory                      : 0
+burst_depth                             : 0
+io_width                                : 0
+sys_freq_MHz                            : 0
+TSV_proj_type (TSV is subarray type/TSV OS bank type): ITRS aggressive
+Partition granularity                   : 0
+Fine gran bank level                    : 0
+num_tier_row_sprd                       : 1
+num_tier_col_sprd                       : 1
+
+===================== CACTI-3DD Irrelevant Properties ===================
+Nuca bank                               : 0
+Force nuca bank                         : 0
+Power gated                             : 0
+Array power gated                       : 0
+WL power gated                          : 0
+CL power gated                          : 0
+Interconnect power gated                : 0
+Bitline floating                        : 0
+Power Gating Performance Loss           : 0.01
+CLDriver vertical                       : 1
+Bus bandwidth                           : 0
+Duty cycle                              : 1
+Memory density                          : 4
+Activity dq                             : 1
+Activity ca                             : 0.5
+Bus frequency                           : 800
+num_dq                                  : 72
+num_dqs                                 : 18
+num_ca                                  : 25
+num_clk                                 : 2
+num_mem_dq                              : 2
+Memory data width                       : 8
+rtt_value                               : 0
+ron_value                               : 0
+tflight_value                           : 0
+
+Addr timing                             : 1
+iostate                                 : WRITE
+dram_ecc                                : NO_ECC
+io_type                                 : DDR3
+dram_dimm                               : UDIMM
+DIMM model                              : ALL
+
+Number of BoBs                          : 1
+Number of channels per BoB              : 1
+Capacity                                : 80
+
+First metric                            : Cost
+Second metric                           : Bandwidth
+Third metric                            : Energy
+
+Low Power Permitted                     : 0
+Load                                    : 0
+Row buffer hit rate                     : 0
+Read to write ratio                     : 0
+Same bw in BoB                          : 0
+Mirror in BoB                           : 0
+Total power                             : 0
+
+obj_func_dyn_energy                     : 0
+obj_func_dyn_power                      : 0
+obj_func_leak_power                     : 0
+obj_func_cycle_t                        : 0
+ram_cell_tech_type                      : 0
+peri_global_tech_type                   : 0
+nuca_cache_size                         : 0
+fast_access                             : 0
+block_sz                                : 64
+tag_assoc                               : 2
+data_assoc                              : 2
+is_seq_acc                              : 0
+fully_assoc                             : 0
+nsets                                   : 1024
+throughput                              : 0
+latency                                 : 0
+pipelinable                             : 0
+pipeline_stages                         : 0
+per_stage_vector                        : 0
+with_clock_grid                         : 0
+print_detail_debug                      : 0
+print_detail                            : 1
+print_input_args                        : 1
+verbose                                 : 0
