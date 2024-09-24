@@ -245,7 +245,8 @@ void TSV::hl_print_TSV(const string & stats_output_path)
     cerr << "Fail to open file: " << stats_output_path << endl;
   }
 
-  outfile << "\nTSV Properties:\n\n";
+	outfile << "=========================== TSV Properties ==========================" << endl;
+
   outfile << "  Delay Optimal - "<<
   	" \n\tTSV Cap: " << cap * 1e15 << " fF" <<
   	" \n\tTSV Res: " << res * 1e3 << " mOhm"<<

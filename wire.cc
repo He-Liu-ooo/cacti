@@ -835,7 +835,8 @@ Wire::hl_print_wire(const string & stats_output_path)
     cerr << "Fail to open file: " << stats_output_path << endl;
   }
 
-  outfile << "\nWire Properties:\n\n";
+  outfile << "=========================== Wire Properties =========================" << endl;
+
   outfile << "  Delay Optimal\n\tRepeater size - "<< global.area.h <<
     " \n\tRepeater spacing - " << global.area.w*1e3 << " (mm)"
     " \n\tDelay - " << global.delay*1e6 <<  " (ns/mm)"

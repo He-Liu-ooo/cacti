@@ -1,6 +1,4 @@
-
-TSV Properties:
-
+=========================== TSV Properties ==========================
   Delay Optimal -  
 	TSV Cap: -nan fF 
 	TSV Res: 100 mOhm 
@@ -139,9 +137,7 @@ Area Components:
 		MAT Length (mm): 0.296431
 		Subarray Height (mm): 0.168192
 		Subarray Length (mm): 0.1314
-
-Wire Properties:
-
+=========================== Wire Properties =========================
   Delay Optimal
 	Repeater size - 61.5792 
 	Repeater spacing - 0.321831 (mm) 

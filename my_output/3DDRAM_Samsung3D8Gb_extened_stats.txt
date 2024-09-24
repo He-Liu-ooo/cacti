@@ -1,6 +1,4 @@
-
-TSV Properties:
-
+=========================== TSV Properties ==========================
   Delay Optimal -  
 	TSV Cap: 2.45064e+58 fF 
 	TSV Res: 4.49563e+57 mOhm 
@@ -136,9 +134,7 @@ TSV Components:
     IO secondary sense amp area (mm2):    0.00176
     TSV area (mm2):                       0.2352
 
-
-Wire Properties:
-
+=========================== Wire Properties =========================
   Delay Optimal
 	Repeater size - 204.471 
 	Repeater spacing - 0.506221 (mm) 

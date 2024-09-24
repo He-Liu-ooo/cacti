@@ -29,12 +29,9 @@
  *
  ***************************************************************************/
 
-
-
 #include <fstream>
 #include <iostream>
 #include <sstream>
-
 
 #include "io.h"
 #include "area.h"
@@ -54,7 +51,6 @@
 #include "memcad.h"
 
 using namespace std;
-
 
 InputParameter::InputParameter()
 :  array_power_gated(false),
@@ -90,8 +86,6 @@ InputParameter::parse_cfg(const string & in_file)
           	cout << "cache size: " << g_ip->cache_sz << "GB" << endl;
       continue;
     }
-
-
 
     if (!strncmp("-page size", line, strlen("-page size"))) {
       sscanf(line, "-page size %[(:-~)*]%u", jk, &(page_sz_bits));
@@ -170,42 +164,37 @@ InputParameter::parse_cfg(const string & in_file)
 
       if (!strncmp("cache", temp_var, sizeof("cache"))) {
         is_cache = true;
-      }
-      else
-      {
+      } else {
         is_cache = false;
       }
 
       if (!strncmp("main memory", temp_var, sizeof("main memory"))) {
         is_main_mem = true;
-      }
-      else {
+      } else {
         is_main_mem = false;
       }
 
       if (!strncmp("3D memory or 2D main memory", temp_var, sizeof("3D memory or 2D main memory"))) {
     	  is_3d_mem = true;
     	  is_main_mem = true;
-      }
-      else {
+      } else {
     	  is_3d_mem = false;
     	  //is_main_mem = false;
       }
 
-	  if (g_ip->print_detail_debug)
-	  {cout << "io.cc: is_3d_mem = " << is_3d_mem << endl;}
+	  if (g_ip->print_detail_debug) {
+      cout << "io.cc: is_3d_mem = " << is_3d_mem << endl;
+    }
 
       if (!strncmp("cam", temp_var, sizeof("cam"))) {
         pure_cam = true;
-      }
-      else {
+      } else {
         pure_cam = false;
       }
 
       if (!strncmp("ram", temp_var, sizeof("ram"))) {
         pure_ram = true;
-      }
-      else {
+      } else {
     	  if (!is_main_mem)
     		  pure_ram = false;
     	  else
@@ -219,7 +208,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-repeaters in htree%[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("T", temp_var, strlen("T"))) {
 		    rpters_in_htree = true;
-      } else if(!strncmp("F", temp_var, strlen("F"))) {
+      } else if (!strncmp("F", temp_var, strlen("F"))) {
         rpters_in_htree = false;
       } else {
         cout << "Invalid Input for repeaters in htree!" << endl;
@@ -242,12 +231,12 @@ InputParameter::parse_cfg(const string & in_file)
 
     	if (!strncmp("debug detail", temp_var, sizeof("debug detail"))) {
     		print_detail_debug = true;
-    	}
-    	else {
+    	} else {
     		print_detail_debug = false;
     	}
-    	if (g_ip->print_detail_debug)
-    	{cout << "io.cc: print_detail_debug = " << print_detail_debug << endl;}
+    	if (g_ip->print_detail_debug) {
+        cout << "io.cc: print_detail_debug = " << print_detail_debug << endl;
+      }
     	continue;
     }
 
@@ -268,8 +257,6 @@ InputParameter::parse_cfg(const string & in_file)
       continue;
     }
 
-
-
     if (!strncmp("-stacked die", line, strlen("-stacked die"))) {
       sscanf(line, "-stacked die %[(:-~)*]%u", jk, &(num_die_3d));
       if(g_ip->print_detail_debug)
@@ -285,16 +272,13 @@ InputParameter::parse_cfg(const string & in_file)
     }
 
     if (!strncmp("-TSV projection", line, strlen("-TSV projection"))) {
-        sscanf(line, "-TSV %[(:-~)*]%u", jk, &(TSV_proj_type));
-        if(g_ip->print_detail_debug)
-        	cout << "TSV projection: " << g_ip->TSV_proj_type  << endl;
-        continue;
+      sscanf(line, "-TSV %[(:-~)*]%u", jk, &(TSV_proj_type));
+      if(g_ip->print_detail_debug)
+        cout << "TSV projection: " << g_ip->TSV_proj_type  << endl;
+      continue;
     }
 
-
     //g_ip->print_detail_debug = debug_detail;
-
-
     //g_ip->partition_gran = 1;
 
     // --- These two parameters are supposed for bank level partitioning, currently not shown to public
@@ -308,8 +292,7 @@ InputParameter::parse_cfg(const string & in_file)
         tag_w = 42; /* the actual value is calculated
                      * later based on the cache size, bank count, and associativity
                      */
-      }
-      else {
+      } else {
         specific_tag = true;
         sscanf(line, "-tag size (b) %d", &(tag_w));
       }
@@ -320,14 +303,11 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-access %[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("fast", temp_var, strlen("fast"))) {
         access_mode = 2;
-      }
-      else if (!strncmp("sequential", temp_var, strlen("sequential"))) {
+      } else if (!strncmp("sequential", temp_var, strlen("sequential"))) {
         access_mode = 1;
-      }
-      else if(!strncmp("normal", temp_var, strlen("normal"))) {
+      } else if(!strncmp("normal", temp_var, strlen("normal"))) {
         access_mode = 0;
-      }
-      else {
+      } else {
         cout << "ERROR: Invalid access mode!\n";
         exit(0);
       }
@@ -339,20 +319,15 @@ InputParameter::parse_cfg(const string & in_file)
 
       if(!strncmp("itrs-hp", temp_var, strlen("itrs-hp"))) {
         data_arr_ram_cell_tech_type = 0;
-      }
-      else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
+      } else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
         data_arr_ram_cell_tech_type = 1;
-      }
-      else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
+      } else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
         data_arr_ram_cell_tech_type = 2;
-      }
-      else if(!strncmp("lp-dram", temp_var, strlen("lp-dram"))) {
+      } else if(!strncmp("lp-dram", temp_var, strlen("lp-dram"))) {
         data_arr_ram_cell_tech_type = 3;
-      }
-      else if(!strncmp("comm-dram", temp_var, strlen("comm-dram"))) {
+      } else if(!strncmp("comm-dram", temp_var, strlen("comm-dram"))) {
         data_arr_ram_cell_tech_type = 4;
-      }
-      else {
+      } else {
         cout << "ERROR: Invalid type!\n";
         exit(0);
       }
@@ -364,14 +339,11 @@ InputParameter::parse_cfg(const string & in_file)
 
       if(!strncmp("itrs-hp", temp_var, strlen("itrs-hp"))) {
         data_arr_peri_global_tech_type = 0;
-      }
-      else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
+      } else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
         data_arr_peri_global_tech_type = 1;
-      }
-      else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
+      } else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
         data_arr_peri_global_tech_type = 2;
-      }
-      else {
+      } else {
         cout << "ERROR: Invalid type!\n";
         exit(0);
       }
@@ -383,20 +355,15 @@ InputParameter::parse_cfg(const string & in_file)
 
       if(!strncmp("itrs-hp", temp_var, strlen("itrs-hp"))) {
         tag_arr_ram_cell_tech_type = 0;
-      }
-      else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
+      } else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
         tag_arr_ram_cell_tech_type = 1;
-      }
-      else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
+      } else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
         tag_arr_ram_cell_tech_type = 2;
-      }
-      else if(!strncmp("lp-dram", temp_var, strlen("lp-dram"))) {
+      } else if(!strncmp("lp-dram", temp_var, strlen("lp-dram"))) {
         tag_arr_ram_cell_tech_type = 3;
-      }
-      else if(!strncmp("comm-dram", temp_var, strlen("comm-dram"))) {
+      } else if(!strncmp("comm-dram", temp_var, strlen("comm-dram"))) {
         tag_arr_ram_cell_tech_type = 4;
-      }
-      else {
+      } else {
         cout << "ERROR: Invalid type!\n";
         exit(0);
       }
@@ -408,14 +375,11 @@ InputParameter::parse_cfg(const string & in_file)
 
       if(!strncmp("itrs-hp", temp_var, strlen("itrs-hp"))) {
         tag_arr_peri_global_tech_type = 0;
-      }
-      else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
+      } else if(!strncmp("itrs-lstp", temp_var, strlen("itrs-lstp"))) {
         tag_arr_peri_global_tech_type = 1;
-      }
-      else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
+      } else if(!strncmp("itrs-lop", temp_var, strlen("itrs-lop"))) {
         tag_arr_peri_global_tech_type = 2;
-      }
-      else {
+      } else {
         cout << "ERROR: Invalid type!\n";
         exit(0);
       }
@@ -442,11 +406,9 @@ InputParameter::parse_cfg(const string & in_file)
 
       if(!strncmp("ED^2", temp_var, strlen("ED^2"))) {
         ed = 2;
-      }
-      else if(!strncmp("ED", temp_var, strlen("ED"))) {
+      } else if(!strncmp("ED", temp_var, strlen("ED"))) {
         ed = 1;
-      }
-      else {
+      } else {
         ed = 0;
       }
     }
@@ -472,8 +434,7 @@ InputParameter::parse_cfg(const string & in_file)
 
       if (!strncmp("UCA", temp_var, strlen("UCA"))) {
         nuca = 0;
-      }
-      else {
+      } else {
         nuca = 1;
       }
       continue;
@@ -494,12 +455,10 @@ InputParameter::parse_cfg(const string & in_file)
       if (!strncmp("global", temp_var, strlen("global"))) {
         wire_is_mat_type = 2;
         continue;
-      }
-      else if (!strncmp("local", temp_var, strlen("local"))) {
+      } else if (!strncmp("local", temp_var, strlen("local"))) {
         wire_is_mat_type = 0;
         continue;
-      }
-      else {
+      } else {
         wire_is_mat_type = 1;
         continue;
       }
@@ -510,8 +469,7 @@ InputParameter::parse_cfg(const string & in_file)
 
       if (!strncmp("global", temp_var, strlen("global"))) {
         wire_os_mat_type = 2;
-      }
-      else {
+      } else {
         wire_os_mat_type = 1;
       }
       continue;
@@ -522,8 +480,7 @@ InputParameter::parse_cfg(const string & in_file)
 
       if (!strncmp("aggressive", temp_var, strlen("aggressive"))) {
         ic_proj_type = 0;
-      }
-      else {
+      } else {
         ic_proj_type = 1;
       }
       continue;
@@ -535,36 +492,28 @@ InputParameter::parse_cfg(const string & in_file)
       if (!strncmp("default", temp_var, strlen("default"))) {
         force_wiretype = 0;
         wt = Global;
-      }
-      else if (!(strncmp("Global_10", temp_var, strlen("Global_10")))) {
+      } else if (!(strncmp("Global_10", temp_var, strlen("Global_10")))) {
         force_wiretype = 1;
         wt = Global_10;
-      }
-      else if (!(strncmp("Global_20", temp_var, strlen("Global_20")))) {
+      } else if (!(strncmp("Global_20", temp_var, strlen("Global_20")))) {
         force_wiretype = 1;
         wt = Global_20;
-      }
-      else if (!(strncmp("Global_30", temp_var, strlen("Global_30")))) {
+      } else if (!(strncmp("Global_30", temp_var, strlen("Global_30")))) {
         force_wiretype = 1;
         wt = Global_30;
-      }
-      else if (!(strncmp("Global_5", temp_var, strlen("Global_5")))) {
+      } else if (!(strncmp("Global_5", temp_var, strlen("Global_5")))) {
         force_wiretype = 1;
         wt = Global_5;
-      }
-      else if (!(strncmp("Global", temp_var, strlen("Global")))) {
+      } else if (!(strncmp("Global", temp_var, strlen("Global")))) {
         force_wiretype = 1;
         wt = Global;
-      }
-      else if (!(strncmp("fullswing", temp_var, strlen("fullswing")))) {
+      } else if (!(strncmp("fullswing", temp_var, strlen("fullswing")))) {
         force_wiretype = 1;
         wt = Full_swing;        
-      }
-      else if (!(strncmp("lowswing", temp_var, strlen("lowswing")))) {
+      } else if (!(strncmp("lowswing", temp_var, strlen("lowswing")))) {
         force_wiretype = 1;
         wt = Low_swing;        
-      }
-      else {
+      } else {
         cout << "Unknown wire type!\n";
         exit(0);
       }
@@ -585,8 +534,7 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-Cache l%[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("L2", temp_var, strlen("L2"))) {
         cache_level = 0;
-      }
-      else {
+      } else {
         cache_level = 1;
       }
     }
@@ -595,8 +543,7 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-Print l%[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("DETAILED", temp_var, strlen("DETAILED"))) {
         print_detail = 1;
-      }
-      else {
+      } else {
         print_detail = 0;
       }
 
@@ -605,8 +552,7 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-Add ECC %[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("true", temp_var, strlen("true"))) {
         add_ecc_b_ = true;
-      }
-      else {
+      } else {
         add_ecc_b_ = false;
       }
     }
@@ -615,8 +561,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-CLDriver vertical %[^\"]\"%[^\"]\"", jk, temp_var);
     	if (!strncmp("true", temp_var, strlen("true"))) {
     		cl_vertical = true;
-    	}
-    	else {
+    	} else {
     		cl_vertical = false;
     	}
     }
@@ -625,8 +570,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-Array Power Gating %[^\"]\"%[^\"]\"", jk, temp_var);
     	if (!strncmp("true", temp_var, strlen("true"))) {
     		array_power_gated = true;
-    	}
-    	else {
+    	} else {
     		array_power_gated = false;
     	}
     }
@@ -635,8 +579,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-Bitline floating %[^\"]\"%[^\"]\"", jk, temp_var);
     	if (!strncmp("true", temp_var, strlen("true"))) {
     		bitline_floating = true;
-    	}
-    	else {
+    	} else {
     		bitline_floating = false;
     	}
     }
@@ -645,8 +588,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-WL Power Gating %[^\"]\"%[^\"]\"", jk, temp_var);
     	if (!strncmp("true", temp_var, strlen("true"))) {
     		wl_power_gated = true;
-    	}
-    	else {
+    	} else {
     		wl_power_gated = false;
     	}
     }
@@ -655,8 +597,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-CL Power Gating %[^\"]\"%[^\"]\"", jk, temp_var);
     	if (!strncmp("true", temp_var, strlen("true"))) {
     		cl_power_gated = true;
-    	}
-    	else {
+    	} else {
     		cl_power_gated = false;
     	}
     }
@@ -665,8 +606,7 @@ InputParameter::parse_cfg(const string & in_file)
     	sscanf(line, "-Interconnect Power Gating %[^\"]\"%[^\"]\"", jk, temp_var);
     	if (!strncmp("true", temp_var, strlen("true"))) {
     		interconect_power_gated = true;
-    	}
-    	else {
+    	} else {
     		interconect_power_gated = false;
     	}
     }
@@ -680,8 +620,7 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-Print input %[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("true", temp_var, strlen("true"))) {
         print_input_args = true;
-      }
-      else {
+      } else {
         print_input_args = false;
       }
     }
@@ -690,8 +629,7 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-Force cache %[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("true", temp_var, strlen("true"))) {
         force_cache_config = true;
-      }
-      else {
+      } else {
         force_cache_config = false;
       }
     }
@@ -721,113 +659,79 @@ InputParameter::parse_cfg(const string & in_file)
       continue;
     }
 
-	// Parameters related to off-chip interconnect
+	  // Parameters related to off-chip interconnect
     
     if(!strncmp("-dram type", line, strlen("-dram type"))) {
       sscanf(line, "-dram type%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("DDR3", temp_var, strlen("DDR3"))) 
-      {
-		  io_type = DDR3;
-	  }
-	  else if(!strncmp("DDR4", temp_var, strlen("DDR4"))) 
-	  {
-		  io_type = DDR4;
-	  }
-	  else if(!strncmp("LPDDR2", temp_var, strlen("LPDDR2"))) 
-	  {
-		  io_type = LPDDR2;
-	  }
-	  else if(!strncmp("WideIO", temp_var, strlen("WideIO"))) 
-	  {
-		  io_type = WideIO;
-	  }
-	  else if(!strncmp("Low_Swing_Diff", temp_var, strlen("Low_Swing_Diff"))) 
-	  {
-		  io_type = Low_Swing_Diff;
-	  }
-	   else if(!strncmp("Serial", temp_var, strlen("Serial"))) 
-	  {
-		  io_type = Serial;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for dram type!" << endl;
-		  exit(1);
-	  }
-     // sscanf(line, "-io_type \"%c\"\n", &(io_type));
+      if (!strncmp("DDR3", temp_var, strlen("DDR3"))) {
+        io_type = DDR3;
+      } else if(!strncmp("DDR4", temp_var, strlen("DDR4"))) {
+        io_type = DDR4;
+      } else if(!strncmp("LPDDR2", temp_var, strlen("LPDDR2"))) {
+        io_type = LPDDR2;
+      } else if(!strncmp("WideIO", temp_var, strlen("WideIO"))) {
+        io_type = WideIO;
+      } else if(!strncmp("Low_Swing_Diff", temp_var, strlen("Low_Swing_Diff"))) {
+        io_type = Low_Swing_Diff;
+      } else if(!strncmp("Serial", temp_var, strlen("Serial"))) {
+        io_type = Serial;
+      } else {
+        cout << "Invalid Input for dram type!" << endl;
+        exit(1);
+      }
+      // sscanf(line, "-io_type \"%c\"\n", &(io_type));
     }
+
     if(!strncmp("-io state", line, strlen("-io state"))) {
       sscanf(line, "-io state%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("READ", temp_var, strlen("READ"))) 
-      {
-		  iostate = READ;
-	  }
-	  else if(!strncmp("WRITE", temp_var, strlen("WRITE"))) 
-	  {
-		  iostate = WRITE;
-	  }
-	  else if(!strncmp("IDLE", temp_var, strlen("IDLE"))) 
-	  {
-		  iostate = IDLE;
-	  }
-	  else if(!strncmp("SLEEP", temp_var, strlen("SLEEP"))) 
-	  {
-		  iostate = SLEEP;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for io state!" << endl;
-		  exit(1);
-	  }
-      //sscanf(line, "-iostate \"%c\"\n", &(iostate));
+      if (!strncmp("READ", temp_var, strlen("READ"))) {
+		    iostate = READ;
+      } else if(!strncmp("WRITE", temp_var, strlen("WRITE"))) {
+        iostate = WRITE;
+      } else if(!strncmp("IDLE", temp_var, strlen("IDLE"))) {
+        iostate = IDLE;
+      } else if(!strncmp("SLEEP", temp_var, strlen("SLEEP"))) {
+        iostate = SLEEP;
+      } else {
+        cout << "Invalid Input for io state!" << endl;
+        exit(1);
+      }
+        //sscanf(line, "-iostate \"%c\"\n", &(iostate));
     }
+
     if(!strncmp("-addr_timing", line, strlen("-addr_timing"))) {
       sscanf(line, "-addr_timing %lf", &(addr_timing));
     }
     if(!strncmp("-dram ecc", line, strlen("-dram ecc"))) {
-	  sscanf(line, "-dram ecc%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("NO_ECC", temp_var, strlen("NO_ECC"))) 
-      {
-		  dram_ecc = NO_ECC;
-	  }
-	  else if(!strncmp("SECDED", temp_var, strlen("SECDED"))) 
-	  {
-		  dram_ecc = SECDED;
-	  }
-	  else if(!strncmp("CHIP_KILL", temp_var, strlen("CHIP_KILL"))) 
-	  {
-		  dram_ecc = CHIP_KILL;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for dram ecc!" << endl;
-		  exit(1);
-	  }
-      //sscanf(line, "-dram_ecc \"%c\"\n", &(dram_ecc));
+	    sscanf(line, "-dram ecc%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("NO_ECC", temp_var, strlen("NO_ECC"))) {
+		    dram_ecc = NO_ECC;
+      } else if(!strncmp("SECDED", temp_var, strlen("SECDED"))) {
+        dram_ecc = SECDED;
+      } else if(!strncmp("CHIP_KILL", temp_var, strlen("CHIP_KILL"))) {
+        dram_ecc = CHIP_KILL;
+      } else {
+        cout << "Invalid Input for dram ecc!" << endl;
+        exit(1);
+      }
+        //sscanf(line, "-dram_ecc \"%c\"\n", &(dram_ecc));
     }
+
     if(!strncmp("-dram dimm", line, strlen("-dram dimm"))) {
-	  sscanf(line, "-dram dimm%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("UDIMM", temp_var, strlen("UDIMM"))) 
-      {
-		  dram_dimm = UDIMM;
-	  }
-	  else if(!strncmp("RDIMM", temp_var, strlen("RDIMM"))) 
-	  {
-		  dram_dimm = RDIMM;
-	  }
-	  else if(!strncmp("LRDIMM", temp_var, strlen("LRDIMM"))) 
-	  {
-		  dram_dimm = LRDIMM;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for dram dimm!" << endl;
-		  exit(1);
-	  }
+	    sscanf(line, "-dram dimm%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("UDIMM", temp_var, strlen("UDIMM"))) {
+		    dram_dimm = UDIMM;
+      } else if(!strncmp("RDIMM", temp_var, strlen("RDIMM"))) {
+        dram_dimm = RDIMM;
+      } else if(!strncmp("LRDIMM", temp_var, strlen("LRDIMM"))) {
+        dram_dimm = LRDIMM;
+      } else {
+        cout << "Invalid Input for dram dimm!" << endl;
+        exit(1);
+      }
       //sscanf(line, "-dram_ecc \"%c\"\n", &(dram_ecc));
     }
     
-   
     if(!strncmp("-bus_bw", line, strlen("-bus_bw"))) {
       sscanf(line, "-bus_bw %lf", &(bus_bw));
     }
@@ -857,11 +761,10 @@ InputParameter::parse_cfg(const string & in_file)
     }
     if(!strncmp("-num_clk", line, strlen("-num_clk"))) {
       sscanf(line, "-num_clk %d", &num_clk);
-      if(num_clk<=0)
-      {
-		  cout << "num_clk should be greater than zero!\n";
-		  exit(1);
-	  }
+      if(num_clk<=0) {
+        cout << "num_clk should be greater than zero!\n";
+        exit(1);
+	    }
     }
     if(!strncmp("-num_mem_dq", line, strlen("-num_mem_dq"))) {
       sscanf(line, "-num_mem_dq %d", &num_mem_dq);
@@ -870,180 +773,132 @@ InputParameter::parse_cfg(const string & in_file)
       sscanf(line, "-mem_data_width %d", &mem_data_width);
     }
 	
-	// added just for memcad
-	
-	if(!strncmp("-num_bobs", line, strlen("-num_bobs"))) {
-      sscanf(line, "-num_bobs %d", &num_bobs);
+    // added just for memcad
+    
+    if(!strncmp("-num_bobs", line, strlen("-num_bobs"))) {
+        sscanf(line, "-num_bobs %d", &num_bobs);
+      }
+    if(!strncmp("-capacity", line, strlen("-capacity"))) {
+        sscanf(line, "-capacity %d", &capacity);
+      }
+    if(!strncmp("-num_channels_per_bob", line, strlen("-num_channels_per_bob"))) {
+        sscanf(line, "-num_channels_per_bob %d", &num_channels_per_bob);
+      }
+    if(!strncmp("-first metric", line, strlen("-first metric"))) {
+      sscanf(line, "-first metric%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("Cost", temp_var, strlen("Cost"))) {
+        first_metric = Cost;
+      } else if(!strncmp("Energy", temp_var, strlen("Energy"))) {
+        first_metric = Energy;
+      } else if(!strncmp("Bandwidth", temp_var, strlen("Bandwidth"))) {
+        first_metric = Bandwidth;
+      } else {
+        cout << "Invalid Input for first metric!" << endl;
+        exit(1);
+      }
     }
-	if(!strncmp("-capacity", line, strlen("-capacity"))) {
-      sscanf(line, "-capacity %d", &capacity);
-    }
-	if(!strncmp("-num_channels_per_bob", line, strlen("-num_channels_per_bob"))) {
-      sscanf(line, "-num_channels_per_bob %d", &num_channels_per_bob);
-    }
-	if(!strncmp("-first metric", line, strlen("-first metric"))) {
-	  sscanf(line, "-first metric%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("Cost", temp_var, strlen("Cost"))) 
-      {
-		  first_metric = Cost;
-	  }
-	  else if(!strncmp("Energy", temp_var, strlen("Energy"))) 
-	  {
-		  first_metric = Energy;
-	  }
-	  else if(!strncmp("Bandwidth", temp_var, strlen("Bandwidth"))) 
-	  {
-		  first_metric = Bandwidth;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for first metric!" << endl;
-		  exit(1);
-	  }
      
-    }
     if(!strncmp("-second metric", line, strlen("-second metric"))) {
-	  sscanf(line, "-second metric%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("Cost", temp_var, strlen("Cost"))) 
-      {
-		  second_metric = Cost;
-	  }
-	  else if(!strncmp("Energy", temp_var, strlen("Energy"))) 
-	  {
-		  second_metric = Energy;
-	  }
-	  else if(!strncmp("Bandwidth", temp_var, strlen("Bandwidth"))) 
-	  {
-		  second_metric = Bandwidth;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for second metric!" << endl;
-		  exit(1);
-	  }
-     
+      sscanf(line, "-second metric%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("Cost", temp_var, strlen("Cost"))) {
+        second_metric = Cost;
+      } else if(!strncmp("Energy", temp_var, strlen("Energy"))) {
+        second_metric = Energy;
+      } else if(!strncmp("Bandwidth", temp_var, strlen("Bandwidth"))) {
+        second_metric = Bandwidth;
+      } else {
+        cout << "Invalid Input for second metric!" << endl;
+        exit(1);
+      }
     }
+
     if(!strncmp("-third metric", line, strlen("-third metric"))) {
-	  sscanf(line, "-third metric%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("Cost", temp_var, strlen("Cost"))) 
-      {
-		  third_metric = Cost;
-	  }
-	  else if(!strncmp("Energy", temp_var, strlen("Energy"))) 
-	  {
-		  third_metric = Energy;
-	  }
-	  else if(!strncmp("Bandwidth", temp_var, strlen("Bandwidth"))) 
-	  {
-		  third_metric = Bandwidth;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for third metric!" << endl;
-		  exit(1);
-	  }
+      sscanf(line, "-third metric%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("Cost", temp_var, strlen("Cost"))) {
+		    third_metric = Cost;
+      } else if(!strncmp("Energy", temp_var, strlen("Energy"))) {
+        third_metric = Energy;
+      } else if(!strncmp("Bandwidth", temp_var, strlen("Bandwidth"))) {
+        third_metric = Bandwidth;
+      } else {
+        cout << "Invalid Input for third metric!" << endl;
+        exit(1);
+      }
+    }
+     
+	  if(!strncmp("-DIMM model", line, strlen("-DIMM model"))) {
+	    sscanf(line, "-DIMM model%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("JUST_UDIMM", temp_var, strlen("JUST_UDIMM"))) {
+        dimm_model = JUST_UDIMM;
+      } else if(!strncmp("JUST_RDIMM", temp_var, strlen("JUST_RDIMM"))) {
+        dimm_model = JUST_RDIMM;
+      } else if(!strncmp("JUST_LRDIMM", temp_var, strlen("JUST_LRDIMM"))) {
+        dimm_model = JUST_LRDIMM;
+      } else if(!strncmp("ALL", temp_var, strlen("ALL"))) {
+        dimm_model = ALL;
+      } else {
+        cout << "Invalid Input for DIMM model!" << endl;
+        exit(1);
+      }
      
     }
-	if(!strncmp("-DIMM model", line, strlen("-DIMM model"))) {
-	  sscanf(line, "-DIMM model%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("JUST_UDIMM", temp_var, strlen("JUST_UDIMM"))) 
-      {
-		  dimm_model = JUST_UDIMM;
-	  }
-	  else if(!strncmp("JUST_RDIMM", temp_var, strlen("JUST_RDIMM"))) 
-	  {
-		  dimm_model = JUST_RDIMM;
-	  }
-	  else if(!strncmp("JUST_LRDIMM", temp_var, strlen("JUST_LRDIMM"))) 
-	  {
-		  dimm_model = JUST_LRDIMM;
-	  }
-	  else if(!strncmp("ALL", temp_var, strlen("ALL"))) 
-	  {
-		  dimm_model = ALL;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for DIMM model!" << endl;
-		  exit(1);
-	  }
-     
+
+    if(!strncmp("-Low Power Permitted", line, strlen("-Low Power Permitted"))) {
+      sscanf(line, "-Low Power Permitted%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("T", temp_var, strlen("T"))) {
+        low_power_permitted = true;
+      } else if(!strncmp("F", temp_var, strlen("F"))) {
+        low_power_permitted = false;
+      } else {
+        cout << "Invalid Input for Low Power Permitted!" << endl;
+        exit(1);
+      }
     }
-	if(!strncmp("-Low Power Permitted", line, strlen("-Low Power Permitted"))) {
-	  sscanf(line, "-Low Power Permitted%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("T", temp_var, strlen("T"))) 
-      {
-		  low_power_permitted = true;
-	  }
-	  else if(!strncmp("F", temp_var, strlen("F"))) 
-	  {
-		  low_power_permitted = false;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for Low Power Permitted!" << endl;
-		  exit(1);
-	  }
      
-    }
-	if(!strncmp("-load", line, strlen("-load"))) {
+    if(!strncmp("-load", line, strlen("-load"))) {
       sscanf(line, "-load %lf", &(load));
     }
-	if(!strncmp("-row_buffer_hit_rate", line, strlen("-row_buffer_hit_rate"))) {
+    if(!strncmp("-row_buffer_hit_rate", line, strlen("-row_buffer_hit_rate"))) {
       sscanf(line, "-row_buffer_hit_rate %lf", &(row_buffer_hit_rate));
     }
-	if(!strncmp("-rd_2_wr_ratio", line, strlen("-rd_2_wr_ratio"))) {
+    if(!strncmp("-rd_2_wr_ratio", line, strlen("-rd_2_wr_ratio"))) {
       sscanf(line, "-rd_2_wr_ratio %lf", &(rd_2_wr_ratio));
     }
-	if(!strncmp("-same_bw_in_bob", line, strlen("-same_bw_in_bob"))) {
-	  sscanf(line, "-same_bw_in_bob%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("T", temp_var, strlen("T"))) 
-      {
-		  same_bw_in_bob = true;
-	  }
-	  else if(!strncmp("F", temp_var, strlen("F"))) 
-	  {
-		  same_bw_in_bob = false;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for same_bw_in_bob!" << endl;
-		  exit(1);
-	  }
-     
+
+	  if(!strncmp("-same_bw_in_bob", line, strlen("-same_bw_in_bob"))) {
+	    sscanf(line, "-same_bw_in_bob%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("T", temp_var, strlen("T"))) {
+        same_bw_in_bob = true;
+      } else if(!strncmp("F", temp_var, strlen("F"))) {
+        same_bw_in_bob = false;
+      } else {
+        cout << "Invalid Input for same_bw_in_bob!" << endl;
+        exit(1);
+      }
     }
-	if(!strncmp("-mirror_in_bob", line, strlen("-mirror_in_bob"))) {
-	  sscanf(line, "-mirror_in_bob%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("T", temp_var, strlen("T"))) 
-      {
-		  mirror_in_bob = true;
-	  }
-	  else if(!strncmp("F", temp_var, strlen("F"))) 
-	  {
-		  mirror_in_bob = false;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for mirror_in_bob!" << endl;
-		  exit(1);
-	  }
-     
+      
+    if(!strncmp("-mirror_in_bob", line, strlen("-mirror_in_bob"))) {
+      sscanf(line, "-mirror_in_bob%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("T", temp_var, strlen("T"))) {
+        mirror_in_bob = true;
+      } else if(!strncmp("F", temp_var, strlen("F"))) {
+        mirror_in_bob = false;
+      } else {
+        cout << "Invalid Input for mirror_in_bob!" << endl;
+        exit(1);
+      }
     }
+     
     if(!strncmp("-total_power", line, strlen("-total_power"))) {
-	  sscanf(line, "-total_power%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("T", temp_var, strlen("T"))) 
-      {
-		  total_power = true;
-	  }
-	  else if(!strncmp("F", temp_var, strlen("F"))) 
-	  {
-		  total_power = false;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for total_power!" << endl;
-		  exit(1);
-	  }
+	    sscanf(line, "-total_power%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("T", temp_var, strlen("T"))) {
+        total_power = true;
+      } else if(!strncmp("F", temp_var, strlen("F"))) {
+        total_power = false;
+      } else {
+        cout << "Invalid Input for total_power!" << endl;
+        exit(1);
+      }
     }
 
     if(!strncmp("-obj_func_dyn_energy", line, strlen("-obj_func_dyn_energy"))) {
@@ -1060,25 +915,16 @@ InputParameter::parse_cfg(const string & in_file)
     }
 
     if(!strncmp("-verbose", line, strlen("-verbose"))) {
-	  sscanf(line, "-verbose%[^\"]\"%[^\"]\"", jk, temp_var);
-      if (!strncmp("T", temp_var, strlen("T"))) 
-      {
-		  verbose = true;
-	  }
-	  else if(!strncmp("F", temp_var, strlen("F"))) 
-	  {
-		  verbose = false;
-	  }
-	  else
-	  {
-		  cout << "Invalid Input for same_bw_in_bob!" << endl;
-		  exit(1);
-	  }
-     
+	    sscanf(line, "-verbose%[^\"]\"%[^\"]\"", jk, temp_var);
+      if (!strncmp("T", temp_var, strlen("T"))) {
+        verbose = true;
+      } else if(!strncmp("F", temp_var, strlen("F"))) {
+        verbose = false;
+      } else {
+        cout << "Invalid Input for same_bw_in_bob!" << endl;
+        exit(1);
+      }
     }
-	
-	
-	
 	
   }
   // rpters_in_htree = true;
