@@ -10,11 +10,11 @@ public:
   
   Extio(IOTechParam *); 
     	
-	void extio_area(); 
-	void extio_eye(); 
-	void extio_power_dynamic(); 
-	void extio_power_phy(); 
-	void extio_power_term(); 
+	void extio_area(const string & stats_output_path); 
+	void extio_eye(const string & stats_output_path); 
+	void extio_power_dynamic(const string & stats_output_path); 
+	void extio_power_phy(const string & stats_output_path); 
+	void extio_power_term(const string & stats_output_path); 
 
 private:
   IOTechParam *io_param;  

@@ -1,0 +1,27 @@
+
+TSV Properties:
+
+  Delay Optimal -  
+	TSV Cap: 2.45064e+58 fF 
+	TSV Res: 4.49563e+57 mOhm 
+	Number of Buffer Chain stages - 2 
+	Delay - 3.81826e+106 (ns)  
+	PowerD - 3.10159e+52 (nJ) 
+	PowerL - 8.57185e-07 (mW) 
+	PowerLgate - 3.35476e-07 (mW)
+ 
+	Buffer  Area: 6.83144 um2 
+	Buffer Height: 2.5 um 
+	Buffer Width: 2.73258 um 
+	TSV metal area: 314.16 um2 
+	TSV minimum occupied area: 1600 um2 
+	Total area: 1600 um2
+
+=========================== IO Properties ===========================
+IO Area (sq.mm) = -nan
+IO Timing Margin (ps) = inf
+IO Voltage Margin (V) = -4999.62
+IO Dynamic Power (mW) = 0
+PHY Power (mW) = 30
+PHY Wakeup Time (us) = 27.503
+IO Termination and Bias Power (mW) = 0

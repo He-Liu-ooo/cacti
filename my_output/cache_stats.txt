@@ -17,3 +17,11 @@ TSV Properties:
 	TSV minimum occupied area: 47.61 um2 
 	Total area: 47.61 um2
 
+=========================== IO Properties ===========================
+IO Area (sq.mm) = inf
+IO Timing Margin (ps) = -14.1667
+IO Voltage Margin (V) = 0.15125
+IO Dynamic Power (mW) = 1523.24
+PHY Power (mW) = 232.752
+PHY Wakeup Time (us) = 27.503
+IO Termination and Bias Power (mW) = 2505.96
