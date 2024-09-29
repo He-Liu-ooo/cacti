@@ -15,15 +15,15 @@ extern vector<memory_conf*> *memcad_best_results;
 
 
 
-void find_all_channels(MemCadParameters * memcad_params);
+void find_all_channels(MemCadParameters * memcad_params, string stats_output_path="out.txt");
 
-void find_all_bobs(MemCadParameters * memcad_params);
+void find_all_bobs(MemCadParameters * memcad_params, string stats_output_path="out.txt");
 
-bool find_all_memories(MemCadParameters * memcad_params);
+bool find_all_memories(MemCadParameters * memcad_params, string stats_output_path="out.txt");
 
 void clean_results();
 
-void solve_memcad(MemCadParameters * memcad_params);
+void solve_memcad(MemCadParameters * memcad_params, string stats_output_path="out.txt");
 
 #endif
 

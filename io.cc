@@ -1459,6 +1459,7 @@ uca_org_t cacti_interface(const string & infile_name)
     n.sim_nuca();
   }
   
+  // CACTI-IO
   IOTechParam iot(g_ip, g_ip->io_type, g_ip->num_mem_dq, g_ip->mem_data_width, g_ip->num_dq,g_ip->dram_dimm, 1,g_ip->bus_freq ); 
   Extio testextio(&iot);  
   testextio.extio_area(stats_output_path);
@@ -1504,11 +1505,10 @@ uca_org_t cacti_interface(const string & infile_name)
   
   solve(&fin_res);
   output_UCA(&fin_res, stats_output_path);
-  // output_data_csv(fin_res, infile_name + ".out");
 
   // Memcad Optimization
   MemCadParameters memcad_params(g_ip);
-  solve_memcad(&memcad_params);
+  solve_memcad(&memcad_params, stats_output_path);
 
   delete (g_ip);
   return fin_res;

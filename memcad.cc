@@ -3,6 +3,7 @@
 #include <list>
 #include <algorithm>
 #include <iostream>
+#include <fstream>
 #include <cmath>
 #include <cassert>
 
@@ -105,9 +106,14 @@ void prune_channels()
 	memcad_all_channels  = temp;
 }
 
-void find_all_channels(MemCadParameters * memcad_params)
+void find_all_channels(MemCadParameters * memcad_params, string stats_output_path)
 {
-	
+	fstream file(stats_output_path, ios::app);
+  if (file.fail() == true) {
+    cerr << "File " << stats_output_path << " could not be opened successfully!" << endl;
+		exit(0);
+	}
+
 	int DIMM_size[]={0,4,8,16,32,64};
 	Mem_IO_type current_io_type = memcad_params->io_type;
 	DIMM_Model current_dimm_model = memcad_params->dimm_model;
@@ -246,7 +252,7 @@ void find_all_channels(MemCadParameters * memcad_params)
 	{
 		for(unsigned int i=0;i<memcad_all_channels->size();i++)
 		{
-			cout << *(*memcad_all_channels)[i] << endl;
+			file << *(*memcad_all_channels)[i] << endl;
 		}
 	}
 	
@@ -373,8 +379,14 @@ void find_bobs_recursive(MemCadParameters * memcad_params,int start,int end,int 
 	}
 }
 
-void find_all_bobs(MemCadParameters * memcad_params)
+void find_all_bobs(MemCadParameters * memcad_params, string stats_output_path)
 {
+	fstream file(stats_output_path, ios::app);
+  if (file.fail() == true) {
+    cerr << "File " << stats_output_path << " could not be opened successfully!" << endl;
+		exit(0);
+	}
+
 	memcad_all_bobs = new vector<bob_conf*>();
 	if(memcad_params->mirror_in_bob)
 	{
@@ -418,7 +430,7 @@ void find_all_bobs(MemCadParameters * memcad_params)
 	}
 	else
 	{
-		cout << "We do not support different frequencies per in a BoB!" << endl;
+		file << "We do not support different frequencies per in a BoB!" << endl;
 		assert(false);
 	}
 	
@@ -429,7 +441,7 @@ void find_all_bobs(MemCadParameters * memcad_params)
 	{
 		for(unsigned int i=0;i<memcad_all_bobs->size();i++)
 		{
-			cout << *(*memcad_all_bobs)[i] << endl;
+			file << *(*memcad_all_bobs)[i] << endl;
 		}
 	}
 }
@@ -537,8 +549,14 @@ bool compare_memories(memory_conf* first, memory_conf* second)
 	return true;
 }
 
-bool find_all_memories(MemCadParameters * memcad_params)
+bool find_all_memories(MemCadParameters * memcad_params, string stats_output_path)
 {
+	fstream file(stats_output_path, ios::app);
+  if (file.fail() == true) {
+    cerr << "File " << stats_output_path << " could not be opened successfully!" << endl;
+		exit(0);
+	}
+
 	memcad_all_memories = new vector<memory_conf*>();
 	
 	list<int> bobs_index;
@@ -548,23 +566,23 @@ bool find_all_memories(MemCadParameters * memcad_params)
 	
 	if(memcad_params->verbose)
 	{
-		cout << "all possible results:" << endl;
+		file << "all possible results:" << endl;
 		for(unsigned int i=0;i<memcad_all_memories->size();i++)
 		{
-			cout << *(*memcad_all_memories)[i] << endl;
+			file << *(*memcad_all_memories)[i] << endl;
 		}
 	}
 	if(memcad_all_memories->size()==0)
 	{
-		cout << "No result found " << endl;
+		file << "No result found " << endl;
 		return false;
 	}
-	cout << "top 3 best memory configurations are:" << endl;
+	file << "top 3 best memory configurations are:" << endl;
 	int min_num_results = (memcad_all_memories->size()>3?3:memcad_all_memories->size());
 	for(int i=0;i<min_num_results;++i)
 	{
 		if((*memcad_all_memories)[i])
-			cout << *(*memcad_all_memories)[i] << endl;
+			file << *(*memcad_all_memories)[i] << endl;
 	}
 	return true;
 }
@@ -591,12 +609,20 @@ void clean_results()
 }
 
 
-void solve_memcad(MemCadParameters * memcad_params)
+void solve_memcad(MemCadParameters * memcad_params, string stats_output_path)
 {
-	
-	find_all_channels(memcad_params);
-	find_all_bobs(memcad_params);
-	find_all_memories(memcad_params);
+	fstream file(stats_output_path, ios::app);
+  if (file.fail() == true) {
+    cerr << "File " << stats_output_path << " could not be opened successfully!" << endl;
+		exit(0);
+	}
+	file << endl;
+	file << "=============================== memCAD ==============================" << endl;
+	file << endl;
+
+	find_all_channels(memcad_params, stats_output_path);
+	find_all_bobs(memcad_params, stats_output_path);
+	find_all_memories(memcad_params, stats_output_path);
 	clean_results();
 }
 
