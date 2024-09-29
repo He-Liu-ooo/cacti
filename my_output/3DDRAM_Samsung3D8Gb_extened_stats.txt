@@ -17,9 +17,9 @@
 
 =========================== IO Properties ===========================
 IO Area (sq.mm) = -nan
-IO Timing Margin (ps) = inf
-IO Voltage Margin (V) = -4999.62
-IO Dynamic Power (mW) = 0
+IO Timing Margin (ps) = -nan
+IO Voltage Margin (V) = -nan
+IO Dynamic Power (mW) = -nan
 PHY Power (mW) = 30
 PHY Wakeup Time (us) = 27.503
 IO Termination and Bias Power (mW) = 0

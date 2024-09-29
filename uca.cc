@@ -68,7 +68,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 
   if (!dp.fully_assoc && !dp.pure_cam)
   {
-
+    // choose this
 	  if (g_ip->fast_access && dp.is_tag == false)
 	  {
 		  num_do_b_bank *= g_ip->data_assoc;
@@ -239,6 +239,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 	area_address_bus = membus_RAS->area_address_bus * (1.0 + (double)comm_bits/(double)(row_add_bits + col_add_bits))  * g_ip->nbanks;;
 	area_data_bus = membus_RAS->area_data_bus + membus_data->area_local_dataline * g_ip->nbanks;
 
+	// CONFUSED: why doesnt area_sense_amp have to be divied by g_ip->nbanks?
 	area_per_bank = (area_lwl_drv + area_row_predec_dec + area_col_predec_dec
 			+ area_subarray + area_bus + area_data_drv + area_IOSA
 			+ area_address_bus + area_data_bus)/g_ip->nbanks + area_sense_amp;

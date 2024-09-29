@@ -89,21 +89,21 @@ CLDriver vertical                       : 1
 Bus bandwidth                           : 0
 Duty cycle                              : 0
 Memory density                          : 0
-Activity dq                             : 1
-Activity ca                             : 0.5
+Activity dq                             : 0
+Activity ca                             : 0
 Bus frequency                           : 0
-num_dq                                  : 72
-num_dqs                                 : 18
-num_ca                                  : 25
-num_clk                                 : 2
-num_mem_dq                              : 2
-Memory data width                       : 8
+num_dq                                  : 0
+num_dqs                                 : 0
+num_ca                                  : 0
+num_clk                                 : 0
+num_mem_dq                              : 0
+Memory data width                       : 0
 rtt_value                               : 0
 ron_value                               : 0
 tflight_value                           : 0
 
-Addr timing                             : 1
-iostate                                 : WRITE
+Addr timing                             : 0
+iostate                                 : READ
 dram_ecc                                : NO_ECC
 io_type                                 : DDR3
 dram_dimm                               : UDIMM
