@@ -1615,6 +1615,40 @@ IOTechParam::IOTechParam(InputParameter * g_ip, Mem_IO_type io_type1, int num_me
 
 }
 
+void IOTechParam::dump(const string & cfg_output_path) {
+  ofstream outfile(cfg_output_path, ios::app);
+  if (!outfile) {
+    cerr << "Fail to open file: " << cfg_output_path << endl;
+  }
+
+  outfile << endl;
+  outfile << "======================= CACTI-IO Properties (area-related) =====================" << endl;
+  outfile << "num_mem_ca:  " << num_mem_ca << endl;
+  outfile << "num_mem_clk: " << num_mem_clk << endl;
+  // Technology Parameters
+//   outfile << "vdd_io:      " << vdd_io << endl;
+//   outfile << "v_sw_clk:    " << v_sw_clk << endl;
+  // Loading Parameters
+//   outfile << "c_int:       " << c_int << endl;
+//   outfile << "c_tx:        " << c_tx << endl;
+//   outfile << "c_data:      " << c_data << endl;
+//   outfile << "c_addr:      " << c_addr << endl;
+//   outfile << "i_bias:      " << i_bias << endl;
+//   outfile << "i_leak:      " << i_leak << endl;
+  // IO Area coefficients for Equation 2.44 of CACTI-IO tech report
+  outfile << "ioarea_c:    " << ioarea_c << endl;
+  outfile << "ioarea_k0:   " << ioarea_k0 << endl;
+  outfile << "ioarea_k1:   " << ioarea_k1 << endl;
+  outfile << "ioarea_k2:   " << ioarea_k2 << endl;
+  outfile << "ioarea_k3:   " << ioarea_k3 << endl;
+  // ODT related termination resistor values (Ohm) for Equations 2.8-2.19 of CACTI-IO tech report 
+  outfile << "r_on:        " << r_on << endl;
+  outfile << "rtt1_dq_read:" << rtt1_dq_read << endl;
+  outfile << "frequency:   " << frequency << endl;
+  // Timing parameters (ps) for Equations 2.27-2.28 of CACTI-IO tech report 
+
+  outfile.close();
+}
 
 
 IOTechParam::~IOTechParam() 

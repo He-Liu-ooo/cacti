@@ -402,6 +402,7 @@ void Memorybus::Network()
 		out_seg = new Wire(wt, 0.25 * num_banks_hor_dir * (length_bank + (row_add_bits+col_add_bits+data_bits)*g_tp.wire_outside_mat.pitch) );
 		area_IOSA = (875+500)*g_ip->F_sz_um*g_ip->F_sz_um * data_bits;//Reference:
 		area_data_drv = local_data_drv->area.get_area() * data_bits;
+		cout << "ndbl: " << ndbl << endl;
 		if(ndbl>16)
 		{
 			area_IOSA *= (double)ndbl/16.0;

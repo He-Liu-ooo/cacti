@@ -1943,6 +1943,11 @@ DynamicParameter::calc_subarr_rc(unsigned int capacity_per_die) {
       num_c_subarray = g_ip->page_sz_bits/Ndwl;
       num_r_subarray = 1 << (int)floor(_log2((double) g_ip->cache_sz / g_ip->num_die_3d
             / num_c_subarray / g_ip->nbanks / Ndbl / Ndwl * 1024 * 1024 * 1024) +0.5);
+			cout  << "parameter.cc: Ndbl = " << Ndbl << endl;
+			cout  << "parameter.cc: Ndwl = " << Ndwl << endl;
+			cout  << "parameter.cc: num_r_subarray = " << num_r_subarray << endl;
+			cout  << "parameter.cc: num_c_subarray = " << num_c_subarray << endl;
+				
       if (g_ip->print_detail_debug)
       {
         cout  << "parameter.cc: capacity_per_die_double = " << capacity_per_die_double << " Gbit"<< endl;

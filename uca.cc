@@ -170,6 +170,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 	case 0:// Coarse_rank_level:
 		delay_TSV_tot = (g_ip->num_die_3d-1) * tsv_os_bank.delay;
 		num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + data_bits*2) * (1 + redundancy_perc_TSV); //* (g_ip->nbanks/4)
+		num_data_TSV_tot = (data_bits*2) * (1 + redundancy_perc_TSV);
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d-1) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d-1) * tsv_os_bank.power.readOp.dynamic;
@@ -179,6 +180,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 	case 1://Fine_rank_level:
 		delay_TSV_tot = (g_ip->num_die_3d) * tsv_os_bank.delay;
 		num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + data_bits/2) * g_ip->nbanks * (1 + redundancy_perc_TSV);
+		num_data_TSV_tot = (data_bits/2) * g_ip->nbanks * (1 + redundancy_perc_TSV);
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
@@ -188,6 +190,8 @@ UCA::UCA(const DynamicParameter & dyn_p)
 	case 2://Coarse_bank_level:
 		delay_TSV_tot = (g_ip->num_die_3d) * tsv_os_bank.delay;
 		num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + data_bits/2) * g_ip->nbanks
+		* g_ip->num_tier_row_sprd * g_ip->num_tier_col_sprd * (1 + redundancy_perc_TSV);
+		num_data_TSV_tot = (data_bits/2) * g_ip->nbanks
 		* g_ip->num_tier_row_sprd * g_ip->num_tier_col_sprd * (1 + redundancy_perc_TSV);
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
@@ -203,6 +207,8 @@ UCA::UCA(const DynamicParameter & dyn_p)
 	case 3://Fine_bank_level:
 		delay_TSV_tot = (g_ip->num_die_3d) * tsv_os_bank.delay;
 		num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + data_bits) * g_ip->nbanks *g_ip->ndwl *g_ip->ndbl
+		/g_ip->num_tier_col_sprd /g_ip->num_tier_row_sprd * (1 + redundancy_perc_TSV);
+		num_data_TSV_tot = (data_bits) * g_ip->nbanks *g_ip->ndwl *g_ip->ndbl
 		/g_ip->num_tier_col_sprd /g_ip->num_tier_row_sprd * (1 + redundancy_perc_TSV);
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;

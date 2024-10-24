@@ -159,6 +159,7 @@ void * calc_time_mt_wrapper(void * void_obj)
     wt_max = Low_swing;
   }
 
+  // int cnt = 0;
   for (double Nspd = Nspd_min; Nspd <= MAXDATASPD; Nspd *= 2)
   {
     for (int wr = wt_min; wr <= wt_max; wr++)
@@ -239,6 +240,11 @@ void * calc_time_mt_wrapper(void * void_obj)
             		Ndsam_lev_2 = MAX_COL_MUX+1;
             	}
             }
+
+            // cout << "Ucache.cc calc_time_mt_wrapper: Ndwl: " << Ndwl << endl;
+            // cout << "Ucache.cc calc_time_mt_wrapper: Ndbl: " << Ndbl << endl;
+            // cout << "Ucache.cc calc_time_mt_wrapper: cnt: " << cnt << endl;
+            // cnt++;
           }
         }
       }
@@ -550,6 +556,7 @@ bool calculate_time(
     	ptr_array->dyn_pow_TSV_tot = uca->dyn_pow_TSV_tot;
     	ptr_array->dyn_pow_TSV_per_access = uca->dyn_pow_TSV_per_access;
     	ptr_array->num_TSV_tot = uca->num_TSV_tot;
+    	ptr_array->num_data_TSV_tot = uca->num_data_TSV_tot;
 
     	//Covers the previous values
     	//ptr_array->area = g_ip->num_die_3d * (uca->area_per_bank * g_ip->nbanks);

@@ -11,6 +11,8 @@ public:
   Extio(IOTechParam *); 
     	
 	void extio_area(const string & stats_output_path); 
+	void extio_bandwidth(const string & stats_output_path); 
+	void extio_capacity(const string & stats_output_path); 
 	void extio_eye(const string & stats_output_path); 
 	void extio_power_dynamic(const string & stats_output_path); 
 	void extio_power_phy(const string & stats_output_path); 

@@ -2,6 +2,7 @@
 #define __EXTIO_TECH__
 
 #include <iostream>
+#include <fstream>
 #include "parameter.h"
 #include "const.h"
 
@@ -207,6 +208,7 @@ class IOTechParam
 		double frequency;
 		Mem_IO_type io_type;
 		int frequnecy_index(Mem_IO_type type);
+		void dump(const string & cfg_output_path);
 };
 
 #endif

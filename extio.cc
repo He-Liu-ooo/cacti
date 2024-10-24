@@ -39,8 +39,35 @@ void Extio::extio_area(const string & stats_output_path)
 	//Total IO area
 	io_area = (g_ip->num_dq + g_ip->num_dqs + g_ip->num_ca + g_ip->num_clk) *
             single_io_area;
+  // outfile << "io_param->r_on: " << io_param->r_on << endl;
 	
 	outfile << "IO Area (sq.mm) = " << io_area << endl;
+  outfile << "  g_ip->num_dq + g_ip->num_dqs + g_ip->num_ca + g_ip->num_clk: " << g_ip->num_dq + g_ip->num_dqs + g_ip->num_ca + g_ip->num_clk << endl;
+  outfile << "  single_io_area: " << single_io_area << endl;
+  outfile.close();
+}
+
+// External IO bandwidth. Calculated as: bus_width * 2 * frequency
+void Extio::extio_bandwidth(const string & stats_output_path)
+{
+  ofstream outfile(stats_output_path, ios::app);
+  if (!outfile) {
+    cerr << "Fail to open file: " << stats_output_path << endl;
+  }
+  double bandwidth = g_ip->num_dq * 2 * io_param->frequency;
+  outfile << "IO Bandwidth (?) = " << bandwidth << endl;
+  outfile.close();
+}
+
+// Capacity coff. Calculated as: num_mem_dq * num_dq / mem_data_width
+void Extio::extio_capacity(const string & stats_output_path)
+{
+  ofstream outfile(stats_output_path, ios::app);
+  if (!outfile) {
+    cerr << "Fail to open file: " << stats_output_path << endl;
+  }
+  int capacity = g_ip->num_mem_dq * int(g_ip->num_dq / g_ip->mem_data_width);
+  outfile << "Capacity (coff) = " << capacity << endl;
   outfile.close();
 }
 

@@ -623,6 +623,15 @@ InputParameter::parse_cfg(const string & in_file)
     if(!strncmp("-mem_data_width", line, strlen("-mem_data_width"))) {
       sscanf(line, "-mem_data_width %d", &mem_data_width);
     }
+    if(!strncmp("-rtt_value", line, strlen("-rtt_value"))) {
+      sscanf(line, "-rtt_value %lf", &rtt_value);
+    }
+    if(!strncmp("-ron_value", line, strlen("-ron_value"))) {
+      sscanf(line, "-ron_value %lf", &ron_value);
+    }
+    if(!strncmp("-tflight_value", line, strlen("-tflight_value"))) {
+      sscanf(line, "-tflight_value %lf", &tflight_value);
+    }
 
     if(!strncmp("-addr_timing", line, strlen("-addr_timing"))) {
       sscanf(line, "-addr_timing %lf", &(addr_timing));
@@ -643,8 +652,8 @@ InputParameter::parse_cfg(const string & in_file)
       }
         //sscanf(line, "-iostate \"%c\"\n", &(iostate));
     }
-    if(!strncmp("-dram ecc", line, strlen("-dram ecc"))) {
-	    sscanf(line, "-dram ecc%[^\"]\"%[^\"]\"", jk, temp_var);
+    if(!strncmp("-dram_ecc", line, strlen("-dram_ecc"))) {
+	    sscanf(line, "-dram_ecc%[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("NO_ECC", temp_var, strlen("NO_ECC"))) {
 		    dram_ecc = NO_ECC;
       } else if(!strncmp("SECDED", temp_var, strlen("SECDED"))) {
@@ -657,8 +666,8 @@ InputParameter::parse_cfg(const string & in_file)
       }
         //sscanf(line, "-dram_ecc \"%c\"\n", &(dram_ecc));
     }
-    if(!strncmp("-dram type", line, strlen("-dram type"))) {
-      sscanf(line, "-dram type%[^\"]\"%[^\"]\"", jk, temp_var);
+    if(!strncmp("-dram_type", line, strlen("-dram_type"))) {
+      sscanf(line, "-dram_type%[^\"]\"%[^\"]\"", jk, temp_var);
       if (!strncmp("DDR3", temp_var, strlen("DDR3"))) {
         io_type = DDR3;
       } else if(!strncmp("DDR4", temp_var, strlen("DDR4"))) {
@@ -1188,6 +1197,8 @@ InputParameter::hl_display_ip(const string & cfg_output_path)
   outfile << "Power Gating Performance Loss           : " << perfloss << endl;
   outfile << "CLDriver vertical                       : " << g_ip->cl_vertical << endl;
 
+  outfile << endl;
+  outfile << "=========== CACTI-IO ==========" << endl; 
   outfile << "Bus bandwidth                           : " << bus_bw << endl;
   outfile << "Duty cycle                              : " << duty_cycle << endl;
   outfile << "Memory density                          : " << mem_density << endl;
@@ -1203,8 +1214,6 @@ InputParameter::hl_display_ip(const string & cfg_output_path)
   outfile << "rtt_value                               : " << rtt_value << endl;
   outfile << "ron_value                               : " << ron_value << endl;
   outfile << "tflight_value                           : " << tflight_value << endl;
-  outfile << endl;
-
   outfile << "Addr timing                             : " << addr_timing << endl;
   outfile << "iostate                                 : " ;
   switch(iostate)
@@ -1241,7 +1250,10 @@ InputParameter::hl_display_ip(const string & cfg_output_path)
 	  case(RDIMM): outfile << "RDIMM" << endl; break;
 	  case(LRDIMM): outfile << "LRDIMM" << endl; break;
 	  default: assert(false);
-  } 
+  }
+  outfile << "=========== CACTI-IO ==========" << endl; 
+  outfile << endl;
+
   outfile << "DIMM model                              : ";
   switch (dimm_model)
   {
@@ -1461,8 +1473,11 @@ uca_org_t cacti_interface(const string & infile_name)
   
   // CACTI-IO
   IOTechParam iot(g_ip, g_ip->io_type, g_ip->num_mem_dq, g_ip->mem_data_width, g_ip->num_dq,g_ip->dram_dimm, 1,g_ip->bus_freq ); 
+  iot.dump(cfg_output_path);
   Extio testextio(&iot);  
   testextio.extio_area(stats_output_path);
+  testextio.extio_bandwidth(stats_output_path);
+  testextio.extio_capacity(stats_output_path);
   testextio.extio_eye(stats_output_path);
   testextio.extio_power_dynamic(stats_output_path);
   testextio.extio_power_phy(stats_output_path);
@@ -2969,6 +2984,10 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
       }
       file << "	   # rows in subarray:             " << fr->data_array2->num_row_subarray << endl;
       file << "	   # columns in subarray:          " << fr->data_array2->num_col_subarray << endl;
+      file << "    # rows of subarray:             " << fr->data_array2->Ndbl << endl;
+      file << "    # columns of subarray:          " << fr->data_array2->Ndwl << endl;
+      file << "	   # rows in bank:                 " << fr->data_array2->num_row_subarray * fr->data_array2->Ndbl << endl;
+      file << "	   # columns in bank:              " << fr->data_array2->num_col_subarray * fr->data_array2->Ndwl << endl;
       file << endl;
 
       file << "-------------------------------- Results ---------------------------" << endl;
@@ -3013,6 +3032,7 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
       if (g_ip->num_die_3d > 1) {
         file << "TSV Components:" << endl;
         file << "    Number of TSVs in total:        " << fr->data_array2->num_TSV_tot << endl;
+        file << "    Number of data TSVs in total:   " << fr->data_array2->num_data_TSV_tot << endl;
         file << "	   TSV area overhead:              " << fr->data_array2->area_TSV_tot /1e6 <<" mm2" << endl;
         file << "	   TSV latency overhead:           " << fr->data_array2->delay_TSV_tot * 1e9 <<" ns" << endl;
         file << "	   TSV energy overhead per access: " << fr->data_array2->dyn_pow_TSV_per_access * 1e9 << " nJ" << endl;
@@ -3236,6 +3256,10 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
         file << "    data driver area (mm2):               " << fr->data_array2->area_data_drv/1e6 << endl;
         file << "    IO secondary sense amp area (mm2):    " << fr->data_array2->area_IOSA/1e6 << endl;
         file << "    TSV area (mm2):                       " << fr->data_array2->area_TSV_tot /1e6 << endl;
+        file << "    Total (mm2):                          " << fr->data_array2->area_ram_cells/1e6 + fr->data_array2->area_lwl_drv/1e6 + fr->data_array2->area_sense_amp/1e6 + 
+                                                                fr->data_array2->area_row_predec_dec/1e6 + fr->data_array2->area_col_predec_dec/1e6 + 
+                                                                fr->data_array2->area_bus/1e6 + fr->data_array2->area_address_bus/1e6 + fr->data_array2->area_data_bus/1e6 + 
+                                                                fr->data_array2->area_data_drv/1e6 + fr->data_array2->area_IOSA/1e6 + fr->data_array2->area_TSV_tot /1e6 << endl;
         file << endl;
       } else {
         if (g_ip->power_gating) {
@@ -3709,6 +3733,14 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
 
       }//if (!g_ip->is_3d_mem)
 
+      file << fr->data_array2->num_row_subarray << "," << fr->data_array2->num_col_subarray << "," << fr->data_array2->num_row_subarray * fr->data_array2->Ndbl << "," <<
+              fr->data_array2->num_col_subarray * fr->data_array2->Ndbl << "," << fr->data_array2->num_TSV_tot << "," << fr->data_array2->area_TSV_tot /1e6 << "," <<
+              fr->data_array2->area_ram_cells/1e6 << "," << fr->data_array2->area/1e6 << "," << fr->data_array2->area_ram_cells/1e6 + fr->data_array2->area_lwl_drv/1e6 + 
+                                                                                                fr->data_array2->area_sense_amp/1e6 + fr->data_array2->area_row_predec_dec/1e6 + 
+                                                                                                fr->data_array2->area_col_predec_dec/1e6 + fr->data_array2->area_bus/1e6 + 
+                                                                                                fr->data_array2->area_address_bus/1e6 + fr->data_array2->area_data_bus/1e6 + 
+                                                                                                fr->data_array2->area_data_drv/1e6 + fr->data_array2->area_IOSA/1e6 + 
+                                                                                                fr->data_array2->area_TSV_tot /1e6 << "," << fr->data_array2->area_efficiency << endl;
       Wire wpr;
       wpr.hl_print_wire(stats_output_path);
       //file << "FO4 = " << g_tp.FO4 << endl;
