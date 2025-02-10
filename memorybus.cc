@@ -417,9 +417,9 @@ void Memorybus::Network()
 	if (membus_type == Row_add_path || membus_type == Col_add_path )
 	{
 
+		cout << "memorybus.cc: num_dec_signals = " << num_dec_signals << endl;
 		if (g_ip->print_detail_debug)
 		{
-			cout << "memorybus.cc: num_dec_signals = " << num_dec_signals << endl;
 			cout << "memorybus.cc: C_ld_dec_out = " << C_ld_dec_out << endl;
 			cout << "memorybus.cc: R_wire_dec_out = " << R_wire_dec_out << endl;
 			cout << "memorybus.cc: is_dram = " << is_dram << endl;

@@ -1,2 +1,5 @@
 /my_output
 /obj_dbg
+/data
+/sample_config_files/cacti-*
+/sample_config_files/others

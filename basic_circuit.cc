@@ -981,11 +981,11 @@ double tsv_capacitance(double tsv_len, double tsv_diam, double tsv_pitch, double
 	depletion_cap = 2 * PI * e_si *tsv_len / log(1 + depletion_width / (dielec_thickness + tsv_diam/2));
 	//self_cap = ( 1 / (1/liner_cap + 1/depletion_cap) + liner_cap ) / 2;
 	self_cap = 1 / (1/liner_cap + 1/depletion_cap);
-	if (g_ip->print_detail_debug)
-	{
-		cout<<"TSV ox cap: "<<liner_cap*1e15<<" fF"<<endl;
-		cout<<"TSV self cap: "<<self_cap*1e15<<" fF"<<endl;
-	}
+	// if (g_ip->print_detail_debug)
+	// {
+	// 	cout<<"TSV ox cap: "<<liner_cap*1e15<<" fF"<<endl;
+	// 	cout<<"TSV self cap: "<<self_cap*1e15<<" fF"<<endl;
+	// }
 	lateral_coupling_cap = 0.4 *  (0.225 * log(0.97 * tsv_len / tsv_diam) + 0.53) * e_si / (tsv_pitch - tsv_diam) * PI * tsv_diam * tsv_len;
 	diagonal_coupling_cap = 0.4 *  (0.225 * log(0.97 * tsv_len / tsv_diam) + 0.53) * e_si / (1.414 * tsv_pitch - tsv_diam) * PI * tsv_diam * tsv_len;
 	total_cap = self_cap + lateral_coupling_constant * lateral_coupling_cap + diagonal_coupling_constant * diagonal_coupling_cap;

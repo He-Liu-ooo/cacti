@@ -707,87 +707,87 @@ void TechnologyParameter::find_upper_and_lower_tech(double technology, int &tech
 	if (technology < 181 && technology > 179)
 	{
 		tech_lo = 180;
-		in_file_lo = "tech_params/180nm.dat";
+		in_file_lo = "../tech_params/180nm.dat";
 		tech_hi = 180;
-		in_file_hi = "tech_params/180nm.dat"; 
+		in_file_hi = "../tech_params/180nm.dat"; 
 	}
 	else if (technology < 91 && technology > 89)
 	{
 		tech_lo = 90;
-		in_file_lo = "tech_params/90nm.dat";
+		in_file_lo = "../tech_params/90nm.dat";
 		tech_hi = 90;
-		in_file_hi = "tech_params/90nm.dat";
+		in_file_hi = "../tech_params/90nm.dat";
 	}
 	else if (technology < 66 && technology > 64)
 	{
 		tech_lo = 65;
-		in_file_lo = "tech_params/65nm.dat";
+		in_file_lo = "../tech_params/65nm.dat";
 		tech_hi = 65;
-		in_file_hi = "tech_params/65nm.dat";
+		in_file_hi = "../tech_params/65nm.dat";
 	}
 	else if (technology < 46 && technology > 44)
 	{
 		tech_lo = 45;
-		in_file_lo = "tech_params/45nm.dat";
+		in_file_lo = "../tech_params/45nm.dat";
 		tech_hi = 45;
-		in_file_hi = "tech_params/45nm.dat";
+		in_file_hi = "../tech_params/45nm.dat";
 	}
 	else if (technology < 33 && technology > 31)
 	{
 		tech_lo = 32;
-		in_file_lo = "tech_params/32nm.dat";
+		in_file_lo = "../tech_params/32nm.dat";
 		tech_hi = 32;
-		in_file_hi = "tech_params/32nm.dat";
+		in_file_hi = "../tech_params/32nm.dat";
 	}
 	else if (technology < 23 && technology > 21)
 	{
 		tech_lo = 22;
-		in_file_lo = "tech_params/22nm.dat";
+		in_file_lo = "../tech_params/22nm.dat";
 		tech_hi = 22;
-		in_file_hi = "tech_params/22nm.dat";
+		in_file_hi = "../tech_params/22nm.dat";
 	}
 	else if (technology < 180 && technology > 90)
     {
 		tech_lo = 180;
-		in_file_lo = "tech_params/180nm.dat";
+		in_file_lo = "../tech_params/180nm.dat";
 		tech_hi = 90;
-		in_file_hi = "tech_params/90nm.dat";
+		in_file_hi = "../tech_params/90nm.dat";
     }
 	else if (technology < 90 && technology > 65)
 	{
 		tech_lo = 90;
-		in_file_lo = "tech_params/90nm.dat";
+		in_file_lo = "../tech_params/90nm.dat";
 		tech_hi = 65;
-		in_file_hi = "tech_params/65nm.dat";
+		in_file_hi = "../tech_params/65nm.dat";
 	}
 	else if (technology < 65 && technology > 45)
 	{
 		tech_lo = 65;
-		in_file_lo = "tech_params/65nm.dat";
+		in_file_lo = "../tech_params/65nm.dat";
 		tech_hi = 45;
-		in_file_hi = "tech_params/45nm.dat";
+		in_file_hi = "../tech_params/45nm.dat";
 	}
 	else if (technology < 45 && technology > 32)
 	{
 		tech_lo = 45;
-		in_file_lo = "tech_params/45nm.dat";
+		in_file_lo = "../tech_params/45nm.dat";
 		tech_hi = 32;
-		in_file_hi = "tech_params/32nm.dat";
+		in_file_hi = "../tech_params/32nm.dat";
 	}
 	else if (technology < 32 && technology > 22)
 	{
 		tech_lo = 32;
-		in_file_lo = "tech_params/32nm.dat";
+		in_file_lo = "../tech_params/32nm.dat";
 		tech_hi = 22;
-		in_file_hi = "tech_params/22nm.dat";
+		in_file_hi = "../tech_params/22nm.dat";
 	}
 	/**
 	else if (technology < 22 && technology > 16)
 	{
 		tech_lo = 22;
-		in_file_lo = "tech_params/22nm.dat";
+		in_file_lo = "../tech_params/22nm.dat";
 		tech_hi = 16;
-		in_file_hi = "tech_params/16nm.dat";
+		in_file_hi = "../tech_params/16nm.dat";
 	}
 	**/
 	else

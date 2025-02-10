@@ -1384,20 +1384,27 @@ uca_org_t cacti_interface(const string & infile_name)
 {
   cout << "\033[34mIn cacti_interface() with file input.\033[0m" << endl;
 
-  size_t lastSlas = infile_name.find_last_of("/\\");
-  size_t lastDot = infile_name.find_last_of(".");
-  string cfg_file_name = infile_name.substr(lastSlas + 1, lastDot - lastSlas - 1);
-  string cfg_output_path = "./my_output/" + cfg_file_name + "_cfg.txt";
-  string stats_output_path = "./my_output/" + cfg_file_name + "_stats.txt";
-  
+  size_t lastSlash = infile_name.find_last_of("/\\");
+  size_t secondLastSlash = infile_name.find_last_of("/\\", lastSlash - 1);
+
+  string filename = infile_name.substr(lastSlash + 1);
+  string folder = infile_name.substr(secondLastSlash + 1, lastSlash - secondLastSlash - 1);
+  string cfg_file_name = folder + "/" + filename.substr(0, filename.find_last_of('.'));
+  string cfg_output_path = "../my_output/" + cfg_file_name + "_cfg.txt";
+  string stats_output_path = "../my_output/" + cfg_file_name + "_stats.txt";
+
   ofstream outFile(cfg_output_path, ios::trunc);
   if (!outFile) {
     cerr << "\033[31mFail to open file:\033[0m " << cfg_output_path << endl;
+  } else {
+    cout << "\033[32mCreate file: \033[0m" << cfg_output_path << endl;
   }
   outFile.close();
   outFile.open(stats_output_path, ios::trunc);
   if (!outFile) {
     cerr << "\033[31mFail to open file:\033[0m " << stats_output_path << endl;
+  } else {
+    cout << "\033[32mCreate file: \033[0m" << stats_output_path << endl;
   }
   outFile.close();
 
@@ -2907,6 +2914,7 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
 { 
   fstream file(stats_output_path, ios::app);
   file.close();
+  // cout << "@@@" << stats_output_path << endl;
 
   file.open(stats_output_path, ios::out|ios::app);
   if (file.fail() == true) {
@@ -2916,6 +2924,7 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
 
       // file << "================================ UCA Stats ===============================" << endl;
       file << endl;
+      // cout << "@@@" << stats_output_path << endl;
       file<<"-------  CACTI (version "<< VER_MAJOR_CACTI <<"."<< VER_MINOR_CACTI << "." VER_COMMENT_CACTI
                   << " of " << VER_UPDATE_CACTI << ") 3D DRAM Main Memory  -------" <<endl;
       file << endl;
@@ -3733,14 +3742,18 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
 
       }//if (!g_ip->is_3d_mem)
 
-      file << fr->data_array2->num_row_subarray << "," << fr->data_array2->num_col_subarray << "," << fr->data_array2->num_row_subarray * fr->data_array2->Ndbl << "," <<
-              fr->data_array2->num_col_subarray * fr->data_array2->Ndbl << "," << fr->data_array2->num_TSV_tot << "," << fr->data_array2->area_TSV_tot /1e6 << "," <<
-              fr->data_array2->area_ram_cells/1e6 << "," << fr->data_array2->area/1e6 << "," << fr->data_array2->area_ram_cells/1e6 + fr->data_array2->area_lwl_drv/1e6 + 
+
+      file << "@-" << g_ip->cache_sz << "," << fr->data_array2->num_row_subarray << "," << fr->data_array2->num_col_subarray << "," << fr->data_array2->num_row_subarray * fr->data_array2->Ndbl << "," <<
+              fr->data_array2->num_col_subarray * fr->data_array2->Ndbl << "," << fr->data_array2->num_TSV_tot << "," << fr->data_array2->num_data_TSV_tot << "," << 
+              g_ip->nbanks * g_ip->burst_depth * g_ip->io_width << "," << fr->data_array2->area_TSV_tot /1e6 << "," <<
+              fr->data_array2->area_ram_cells/1e6 << "," << fr->data_array2->area_lwl_drv/1e6 << "," << fr->data_array2->area_sense_amp/1e6 << "," << fr->data_array2->area/1e6 << "," << 
+                                                                                                fr->data_array2->area_ram_cells/1e6 + fr->data_array2->area_lwl_drv/1e6 + 
                                                                                                 fr->data_array2->area_sense_amp/1e6 + fr->data_array2->area_row_predec_dec/1e6 + 
                                                                                                 fr->data_array2->area_col_predec_dec/1e6 + fr->data_array2->area_bus/1e6 + 
                                                                                                 fr->data_array2->area_address_bus/1e6 + fr->data_array2->area_data_bus/1e6 + 
                                                                                                 fr->data_array2->area_data_drv/1e6 + fr->data_array2->area_IOSA/1e6 + 
-                                                                                                fr->data_array2->area_TSV_tot /1e6 << "," << fr->data_array2->area_efficiency << endl;
+                                                                                                fr->data_array2->area_TSV_tot /1e6 << "," << fr->data_array2->area_efficiency << "," <<
+              fr->data_array2->num_data_TSV_tot * 0.5 * 667000000 / 8 << endl;
       Wire wpr;
       wpr.hl_print_wire(stats_output_path);
       //file << "FO4 = " << g_tp.FO4 << endl;
