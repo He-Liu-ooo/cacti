@@ -555,6 +555,7 @@ bool calculate_time(
     	ptr_array->area_TSV_tot = uca->area_TSV_tot;
     	ptr_array->dyn_pow_TSV_tot = uca->dyn_pow_TSV_tot;
     	ptr_array->dyn_pow_TSV_per_access = uca->dyn_pow_TSV_per_access;
+    	ptr_array->dyn_pow_TSV_per_bit = uca->dyn_pow_TSV_per_bit;
     	ptr_array->num_TSV_tot = uca->num_TSV_tot;
     	ptr_array->num_data_TSV_tot = uca->num_data_TSV_tot;
 

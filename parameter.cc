@@ -867,6 +867,7 @@ void TechnologyParameter::assign_tsv(const string & in_file)
 			  continue;
 			}
 			
+		}
 			tsv_length *= g_ip->num_die_3d;
 			if(iter==0)
 			{
@@ -880,7 +881,6 @@ void TechnologyParameter::assign_tsv(const string & in_file)
 				tsv_parasitic_capacitance_coarse = tsv_capacitance(tsv_length, tsv_diameter, tsv_pitch, tsv_dielec_thickness, tsv_liner_dielectric_constant, tsv_depletion_width);
 				tsv_minimum_area_coarse = tsv_area(tsv_pitch);
 			}
-		}
 		
 		fclose(fp);
 	}

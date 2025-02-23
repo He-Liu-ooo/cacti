@@ -3015,6 +3015,11 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
       file << "	   Read energy:       " << fr->data_array2->read_energy * 1e9 << " nJ" << endl;
       file << "	   Write energy:      " << fr->data_array2->write_energy * 1e9 << " nJ" << endl;
       file << "	   Precharge energy:  " << fr->data_array2->precharge_energy * 1e9 << " nJ" << endl;
+
+      file << "	   Activation energy: " << fr->data_array2->activate_energy * 1e12 / fr->data_array2->num_col_subarray << " pJ/bit" << endl;
+      file << "	   Read energy:       " << fr->data_array2->read_energy * 1e12 / fr->data_array2->num_col_subarray << " pJ/bit" << endl;
+      file << "	   Write energy:      " << fr->data_array2->write_energy * 1e12 / fr->data_array2->num_col_subarray << " pJ/bit" << endl;
+      file << "	   Precharge energy:  " << fr->data_array2->precharge_energy * 1e12 / fr->data_array2->num_col_subarray << " pJ/bit" << endl;
       file << endl;
       //file<<"	Activation power: "<<  fr->data_array2->activate_power * 1e3   << " mW" <<endl;
       //file<<"	Read power: "<<  fr->data_array2->read_power * 1e3 << " mW" <<endl;
@@ -3045,6 +3050,7 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
         file << "	   TSV area overhead:              " << fr->data_array2->area_TSV_tot /1e6 <<" mm2" << endl;
         file << "	   TSV latency overhead:           " << fr->data_array2->delay_TSV_tot * 1e9 <<" ns" << endl;
         file << "	   TSV energy overhead per access: " << fr->data_array2->dyn_pow_TSV_per_access * 1e9 << " nJ" << endl;
+        file << "	   TSV energy overhead per bit:    " << fr->data_array2->dyn_pow_TSV_per_bit * 1e12 << " pJ/bit" << endl;
       }
       file << endl;
     } else {

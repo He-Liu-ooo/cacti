@@ -174,6 +174,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d-1) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d-1) * tsv_os_bank.power.readOp.dynamic;
+		dyn_pow_TSV_per_bit = tsv_os_bank.power.readOp.dynamic;
 		area_address_bus = membus_RAS->area_address_bus * (1.0 + (double)comm_bits/(double)(row_add_bits + col_add_bits));
 		area_data_bus = membus_RAS->area_data_bus;
 		break;
@@ -184,6 +185,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
+		dyn_pow_TSV_per_bit = tsv_os_bank.power.readOp.dynamic;
 		//area_address_bus = (comm_bits + row_add_bits + col_add_bits) * 25.0;
 		//area_data_bus = membus_RAS->area_data_bus + (double)data_bits/2 * 25.0;
 		break;
@@ -196,6 +198,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
+		dyn_pow_TSV_per_bit = tsv_os_bank.power.readOp.dynamic;
 		//area_address_bus = (comm_bits + row_add_bits + col_add_bits) * 25.0;
 		//area_data_bus = (double)data_bits/2 * 25.0;
 
@@ -213,6 +216,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
+		dyn_pow_TSV_per_bit = tsv_os_bank.power.readOp.dynamic;
 		//area_address_bus = pow(2, (comm_bits + row_add_bits + col_add_bits)) * 25.0;
 		//area_data_bus = pow(2, data_bits/2) * 25.0;
 		//activate_energy *= g_ip->num_tier_row_sprd * g_ip->num_tier_col_sprd;
@@ -258,10 +262,11 @@ UCA::UCA(const DynamicParameter & dyn_p)
 		t_CAS += 2 * delay_TSV_tot;
 		t_RRD += delay_TSV_tot;
 
-		activate_energy += dyn_pow_TSV_per_access;
-		read_energy += dyn_pow_TSV_per_access;
-		write_energy += dyn_pow_TSV_per_access;
-		precharge_energy += dyn_pow_TSV_per_access;
+		// NOTE: I comment this
+		// activate_energy += dyn_pow_TSV_per_access;
+		// read_energy += dyn_pow_TSV_per_access;
+		// write_energy += dyn_pow_TSV_per_access;
+		// precharge_energy += dyn_pow_TSV_per_access;
 
 		//double area_per_die = area.get_area();
 		//double area_stack_tot = g_ip->num_die_3d * (area.get_area() + area_TSV_tot);
@@ -338,6 +343,7 @@ UCA::UCA(const DynamicParameter & dyn_p)
 			cout<<"	TSV area overhead: "<< area_TSV_tot /1e6 <<" mm2"<<endl;
 			cout<<"	TSV latency overhead: "<< delay_TSV_tot * 1e9 <<" ns"<<endl;
 			cout<<"	TSV energy overhead per access: "<< dyn_pow_TSV_per_access * 1e9 <<" nJ"<<endl;
+			cout<<"	TSV energy overhead per bit: "<< dyn_pow_TSV_per_bit * 1e9 <<" nJ"<<endl;
 		}
 		cout<<endl<<endl<<endl;
 	}

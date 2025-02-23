@@ -103,7 +103,7 @@ class UCA : public Component
     double t_RAS, t_CAS, t_RCD, t_RC, t_RP, t_RRD;
     double activate_power, read_power, write_power;
 
-	double delay_TSV_tot, area_TSV_tot, dyn_pow_TSV_tot, dyn_pow_TSV_per_access;
+	double delay_TSV_tot, area_TSV_tot, dyn_pow_TSV_tot, dyn_pow_TSV_per_access, dyn_pow_TSV_per_bit;
 	unsigned int num_TSV_tot;
 	unsigned int num_data_TSV_tot;
 	unsigned int comm_bits, row_add_bits, col_add_bits, data_bits;
