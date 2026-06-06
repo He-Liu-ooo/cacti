@@ -1,5 +1,9 @@
-/my_output
-/obj_dbg
-/data
-/sample_config_files/cacti-*
-/sample_config_files/others
+my_output/
+obj_dbg/
+data/
+sample_config_files/fitting/
+sample_config_files/fixed-io-2025-11-1/
+sample_config_files/intermediate_data/
+sample_config_files/test/
+
+.vscode/

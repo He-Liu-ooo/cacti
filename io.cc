@@ -232,6 +232,7 @@ InputParameter::parse_cfg(const string & in_file)
 
     if (!strncmp("-stacked die", line, strlen("-stacked die"))) {
       sscanf(line, "-stacked die %[(:-~)*]%u", jk, &(num_die_3d));
+      // cout << "num_die_3d: " << g_ip->num_die_3d  << endl;
       if(g_ip->print_detail_debug)
     	  cout << "num_die_3d: " << g_ip->num_die_3d  << endl;
       continue;
@@ -3742,18 +3743,17 @@ void output_UCA(uca_org_t *fr, string stats_output_path)
 
       }//if (!g_ip->is_3d_mem)
 
-
+      double tsv_freq = 541000000.0; // 500 MHz
       file << "@-" << g_ip->cache_sz << "," << fr->data_array2->num_row_subarray << "," << fr->data_array2->num_col_subarray << "," << fr->data_array2->num_row_subarray * fr->data_array2->Ndbl << "," <<
               fr->data_array2->num_col_subarray * fr->data_array2->Ndbl << "," << fr->data_array2->num_TSV_tot << "," << fr->data_array2->num_data_TSV_tot << "," << 
-              g_ip->nbanks * g_ip->burst_depth * g_ip->io_width << "," << fr->data_array2->area_TSV_tot /1e6 << "," <<
-              fr->data_array2->area_ram_cells/1e6 << "," << fr->data_array2->area_lwl_drv/1e6 << "," << fr->data_array2->area_sense_amp/1e6 << "," << fr->data_array2->area/1e6 << "," << 
-                                                                                                fr->data_array2->area_ram_cells/1e6 + fr->data_array2->area_lwl_drv/1e6 + 
-                                                                                                fr->data_array2->area_sense_amp/1e6 + fr->data_array2->area_row_predec_dec/1e6 + 
-                                                                                                fr->data_array2->area_col_predec_dec/1e6 + fr->data_array2->area_bus/1e6 + 
-                                                                                                fr->data_array2->area_address_bus/1e6 + fr->data_array2->area_data_bus/1e6 + 
-                                                                                                fr->data_array2->area_data_drv/1e6 + fr->data_array2->area_IOSA/1e6 + 
-                                                                                                fr->data_array2->area_TSV_tot /1e6 << "," << fr->data_array2->area_efficiency << "," <<
-              fr->data_array2->num_data_TSV_tot * 0.5 * 667000000 / 8 << endl;
+              fr->data_array2->area_TSV_tot /1e6 << "," << fr->data_array2->area_ram_cells/1e6 << "," << fr->data_array2->area_lwl_drv/1e6 << "," << fr->data_array2->area_sense_amp/1e6 << "," << 
+              fr->data_array2->area_ram_cells/1e6 + fr->data_array2->area_lwl_drv/1e6 + fr->data_array2->area_sense_amp/1e6 + fr->data_array2->area_row_predec_dec/1e6 + 
+                                                                                            fr->data_array2->area_col_predec_dec/1e6 + fr->data_array2->area_bus/1e6 + 
+                                                                                            fr->data_array2->area_address_bus/1e6 + fr->data_array2->area_data_bus/1e6 + 
+                                                                                            fr->data_array2->area_data_drv/1e6 + fr->data_array2->area_IOSA/1e6 + 
+                                                                                            fr->data_array2->area_TSV_tot /1e6 << "," << fr->data_array2->area_efficiency << "," <<
+              fr->data_array2->num_data_TSV_tot * tsv_freq / 8 << endl;
+              // fr->data_array2->num_data_TSV_tot * 0.5 * 667000000 / 8 << endl;
       Wire wpr;
       wpr.hl_print_wire(stats_output_path);
       //file << "FO4 = " << g_tp.FO4 << endl;

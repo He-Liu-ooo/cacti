@@ -179,8 +179,10 @@ UCA::UCA(const DynamicParameter & dyn_p)
 		break;
 	case 1://Fine_rank_level:
 		delay_TSV_tot = (g_ip->num_die_3d) * tsv_os_bank.delay;
-		num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + data_bits/2) * g_ip->nbanks * (1 + redundancy_perc_TSV);
-		num_data_TSV_tot = (data_bits/2) * g_ip->nbanks * (1 + redundancy_perc_TSV);
+		num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + g_ip->io_width) * g_ip->nbanks;
+		// num_TSV_tot = (comm_bits + row_add_bits + col_add_bits + data_bits/2) * g_ip->nbanks * (1 + redundancy_perc_TSV);
+		num_data_TSV_tot = g_ip->io_width * g_ip->nbanks;
+		// num_data_TSV_tot = (data_bits/2) * g_ip->nbanks * (1 + redundancy_perc_TSV);
 		area_TSV_tot = num_TSV_tot * tsv_os_bank.area.get_area();
 		dyn_pow_TSV_tot = num_TSV_tot * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;
 		dyn_pow_TSV_per_access = (comm_bits + row_add_bits + col_add_bits + data_bits) * (g_ip->num_die_3d) * tsv_os_bank.power.readOp.dynamic;

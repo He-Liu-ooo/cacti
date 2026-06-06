@@ -994,6 +994,7 @@ double tsv_capacitance(double tsv_len, double tsv_diam, double tsv_pitch, double
 
 double tsv_area(double tsv_pitch)
 {
+  cout << "TSV pitch: " << tsv_pitch << endl;
 	return(pow(tsv_pitch,2));
 }
 // end ali

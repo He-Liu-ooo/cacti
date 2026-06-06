@@ -18,8 +18,12 @@ def sim_mission(cmd):
                                   
 def exe_sims(user_defined_dir):
     
+    # Ensure output directory for cacti exists: ../my_output/<user_defined_dir>/
+    output_dir_root = os.path.join("..", "my_output", user_defined_dir, "")
+    os.makedirs(output_dir_root, exist_ok=True)
+
     pool = Pool(proc_num)
-    
+
     updated_cfg_dir_root = cfg_dir_root + user_defined_dir + "/"
     cfg_file_names = [f for f in os.listdir(updated_cfg_dir_root) if os.path.isfile(os.path.join(updated_cfg_dir_root, f))]
     cfg_file_names.sort()
